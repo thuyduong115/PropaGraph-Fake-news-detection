@@ -186,6 +186,7 @@ export interface CascadeNode extends TreeNode {
 
 export interface Cascade {
   news_id: string;
+  title: string;
   lang: SimLang;
   label: string;
   scenario: Scenario | null;

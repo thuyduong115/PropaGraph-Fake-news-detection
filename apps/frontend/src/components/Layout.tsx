@@ -50,6 +50,7 @@ export default function Layout() {
   const nav = [
     { to: "/", key: "nav.explorer", end: true },
     { to: "/blog", key: "nav.blog" },
+    ...(me?.role === "admin" ? [{ to: "/sandbox", key: "nav.sandbox" }] : []),
     { to: "/results", key: "nav.results" },
     { to: "/data-reliability", key: "nav.dataReliability" },
     { to: "/about", key: "nav.about" },

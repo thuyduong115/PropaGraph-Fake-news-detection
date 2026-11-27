@@ -66,7 +66,8 @@
     "legend": "Chú giải cây lan truyền",
     "legendRoot": "Bản tin (gốc)",
     "legendTime": "Thang màu thời điểm chia sẻ (chung cho mọi cây)",
-    "legendSize": "Node lớn hơn: được chia sẻ tiếp nhiều hơn"
+    "legendSize": "Node lớn hơn: được chia sẻ tiếp nhiều hơn",
+    "accountTitle": "{{name}}, chia sẻ sau {{time}}, {{degree}} lượt chia sẻ tiếp"
   },
   "detail": {
     "back": "Danh sách đồ thị",
@@ -221,6 +222,32 @@
       "ordinary": "Người thường",
       "factchecker": "Kiểm chứng viên",
       "unknown": "Không rõ"
+    },
+    "scenarios": {
+      "bot_burst": {
+        "name": "Bot bùng nổ",
+        "desc": "Bot tạo tin đăng tin giả, 14 đến 24 bot chia sẻ lại trong khoảng 10 phút đầu. Cây hình sao."
+      },
+      "influencer_organic": {
+        "name": "Influencer lan tự nhiên",
+        "desc": "Tin giả do một influencer lớn đăng, lan qua người theo dõi. Cây lớn, không có bot."
+      },
+      "ordinary_slow": {
+        "name": "Người thường, lan chậm",
+        "desc": "Tin giả do người thường đăng, độ trễ dài, phần lớn tắt sớm."
+      },
+      "outlet": {
+        "name": "Báo đăng",
+        "desc": "Tin thật do báo đăng, lan đều qua người theo dõi."
+      },
+      "bot_amplified_real": {
+        "name": "Tin thật bị bot khuếch đại",
+        "desc": "Tin thật của báo nhưng có bot chia sẻ lại, cây hình sao giống tin giả."
+      },
+      "influencer_real": {
+        "name": "Influencer đăng tin thật",
+        "desc": "Tin thật do influencer đăng, lan tự nhiên."
+      }
     }
   },
   "blog": {
@@ -244,5 +271,65 @@
     "factchecker": "Kiểm chứng viên",
     "correction": "{{who}} đã đăng đính chính sau {{after}}: nội dung này bị phản bác.",
     "back": "Bảng tin"
+  },
+  "sandbox": {
+    "navLabel": "Khu Sandbox",
+    "navOverview": "Tổng quan",
+    "navSimulator": "Simulator",
+    "title": "Sandbox: theo dõi lan truyền",
+    "lead": "Tin trong mạng xã hội mô phỏng, xếp theo điểm rủi ro mà model tính trên phần cây đã hiện. Bấm vào tiêu đề để xem cây và kéo thanh thời gian.",
+    "kpiNews": "Tin",
+    "kpiRunning": "Đang lan",
+    "kpiRisk": "Rủi ro cao (trên {{threshold}})",
+    "modelNote": "Điểm do model {{model}} chấm sau khi ánh xạ phân vị hồ sơ mô phỏng về phân bố người dùng UPFD. Chỉ để minh họa.",
+    "noModel": "Chưa nạp model profile nên chưa có điểm. Cây và thanh thời gian vẫn dùng được.",
+    "tableCaption": "Danh sách tin mô phỏng xếp theo điểm rủi ro",
+    "col": {
+      "title": "Tiêu đề",
+      "lang": "Ngôn ngữ",
+      "label": "Nhãn",
+      "scenario": "Kịch bản",
+      "nodes": "Node",
+      "risk": "Điểm rủi ro"
+    },
+    "hard": "khó",
+    "back": "Tổng quan Sandbox",
+    "backTree": "Về cây lan truyền",
+    "elapsed": "đang phát, đã qua {{time}} mô phỏng",
+    "compare": "So sánh vi/en",
+    "openBlog": "Xem trên blog",
+    "legendSource": "Node viền đậm: tài khoản đăng tin",
+    "correctionMark": "Kiểm chứng viên đính chính sau {{after}}",
+    "source": "Tài khoản đăng",
+    "correction": "Đính chính",
+    "noCorrection": "Không có (tin thật)",
+    "correctionAfter": "sau {{after}}",
+    "model": "Model chấm điểm",
+    "scoreNote": "Cây và hồ sơ do nhóm sinh theo luật có sẵn, nên model đoán đúng ở đây không chứng minh điều gì. Số liệu của đồ án lấy từ chế độ Replay (trang Đồ thị) và notebook.",
+    "compareTitle": "Cùng một câu chuyện, hai ngôn ngữ",
+    "nodesSeen": "Node đã thấy",
+    "compareNote": "Hai bản lan độc lập theo ngôn ngữ của người dùng. Điểm của mỗi bản do model profile chấm trên cây của bản đó; hệ thống chưa có model E9 để chấm theo tiêu đề.",
+    "simTitle": "Simulator",
+    "simLead": "Chọn kịch bản để sinh một câu chuyện mới bằng cả tiếng Việt và tiếng Anh. Lượt chia sẻ hiện dần theo đồng hồ mô phỏng, nên cây lớn lên ngay trước mắt người xem.",
+    "scenario": "Kịch bản",
+    "topic": "Chủ đề",
+    "topicRandom": "Ngẫu nhiên",
+    "topicHint": "Nội dung tin lấy từ tin mẫu cùng chủ đề; hệ thống không nhận văn bản gõ vào.",
+    "customBots": "Tự chọn số bot khuếch đại",
+    "botsDefault": "Số bot: mặc định của kịch bản",
+    "bots_one": "{{count}} bot",
+    "bots_other": "{{count}} bot",
+    "botsHint": "Không chọn thì dùng mặc định của kịch bản: 14 đến 24 bot cho hai kịch bản có bot, 0 cho các kịch bản khác.",
+    "speed": "Tốc độ phát lại",
+    "speedOption": "1 giờ mô phỏng = {{seconds}} giây",
+    "seed": "Seed",
+    "seedPlaceholder": "Để trống: ngẫu nhiên",
+    "run": "Chạy kịch bản",
+    "running": "Đang sinh…",
+    "reset": "Xoá tin đã sinh",
+    "resetConfirm": "Xoá mọi tin do simulator sinh? 60 tin có sẵn vẫn giữ nguyên.",
+    "resetDone_one": "Đã xoá {{count}} tin.",
+    "resetDone_other": "Đã xoá {{count}} tin.",
+    "runFailed": "Không chạy được: {{message}}"
   }
 }

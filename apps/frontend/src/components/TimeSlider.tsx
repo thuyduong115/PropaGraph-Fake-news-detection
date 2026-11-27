@@ -9,10 +9,12 @@ interface Props {
   index: number;
   total: number;
   onChange: (index: number) => void;
+  /** Đánh dấu một mốc (Sandbox: mốc đầu tiên đã có đính chính). */
+  mark?: { index: number; label: string };
 }
 
 /** Thanh trượt qua các mốc của timeline; dữ liệu mọi mốc đã có sẵn, kéo không gọi API. */
-export default function TimeSlider({ points, index, total, onChange }: Props) {
+export default function TimeSlider({ points, index, total, onChange, mark }: Props) {
   const { t, i18n } = useTranslation();
   const id = useId();
   const current = points[index];
@@ -48,13 +50,17 @@ export default function TimeSlider({ points, index, total, onChange }: Props) {
             key={i}
             type="button"
             tabIndex={-1}
-            className={i === index ? "tick is-active" : "tick"}
+            className={["tick", i === index ? "is-active" : "", mark?.index === i ? "has-mark" : ""]
+              .filter(Boolean)
+              .join(" ")}
+            title={mark?.index === i ? mark.label : undefined}
             onClick={() => onChange(i)}
           >
             {formatCutoff(p.cutoff_h, t, i18n.language)}
           </button>
         ))}
       </div>
+      {mark && <p className="slider-mark">{mark.label}</p>}
     </div>
   );
 }

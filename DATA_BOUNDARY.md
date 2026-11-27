@@ -101,6 +101,10 @@ feature, cutoff_h}`; `gid` ngoài tập demo trả `404`.
 | `/admin` | Hệ thống (chỉ `admin`) | `/api/admin/status` |
 | `/blog` | Blog mô phỏng: bảng tin vi/en (không hiện nhãn) | `/api/sim/news` |
 | `/blog/:id` | Chi tiết tin mô phỏng, người chia sẻ lại, đính chính | `/api/sim/news/{id}` |
+| `/sandbox` | Tổng quan Sandbox (chỉ `admin`): tin xếp theo điểm rủi ro | `/api/sim/overview` |
+| `/sandbox/news/:id` | Cây mô phỏng màu theo loại tài khoản, thanh trượt Δ giờ, mốc đính chính, điểm | `/api/sim/news/{id}/cascade`, `/timeline` |
+| `/sandbox/news/:id/compare` | Bản vi và en của cùng câu chuyện, chung thanh trượt | `/api/sim/news/{id}/story`, `/cascade`, `/timeline` |
+| `/sandbox/simulator` | Chọn kịch bản, chủ đề, số bot, tốc độ, seed; xoá tin đã sinh | `/api/sim/topics`, `POST /api/sim/run`, `/reset` |
 
 Đổi route thì cập nhật bảng này và `apps/frontend/src/App.tsx`. Mọi route `/blog*` và `/sandbox*` hiện
 banner "MÔ PHỎNG" (`components/Layout.tsx`).

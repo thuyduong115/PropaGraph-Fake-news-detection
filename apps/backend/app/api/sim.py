@@ -215,6 +215,7 @@ def cascade(sim: SimDep, news_id: str, hours: Hours = None) -> Cascade:
         )
     return Cascade(
         news_id=news_id,
+        title=t.row["title"],
         lang=t.row["lang"],
         label=t.row["label"],
         scenario=t.row["scenario"],
@@ -297,10 +298,15 @@ def run(sim: SimDep, body: RunRequest) -> RunResponse:
         raise HTTPException(status_code=404, detail=f"Không có chủ đề {body.pair_id}") from exc
     except SimUnavailable as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except SQLAlchemyError as exc:
+        raise HTTPException(status_code=503, detail="Mất kết nối database mô phỏng") from exc
     return RunResponse(run_id=ids[0][:-2], news_ids=ids)
 
 
 @router.post("/reset", dependencies=admin)
 def reset(sim: SimDep) -> dict[str, int]:
     """Xóa mọi tin do simulator sinh; 60 tin nạp sẵn giữ nguyên."""
-    return {"removed": _ready(sim).reset_runs()}
+    try:
+        return {"removed": _ready(sim).reset_runs()}
+    except SQLAlchemyError as exc:
+        raise HTTPException(status_code=503, detail="Mất kết nối database mô phỏng") from exc

@@ -95,6 +95,7 @@ class CascadeNode(BaseModel):
 
 class Cascade(BaseModel):
     news_id: str
+    title: str
     lang: str
     label: str
     scenario: str | None

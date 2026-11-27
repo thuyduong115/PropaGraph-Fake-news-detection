@@ -156,7 +156,7 @@ def test_admin_endpoints_need_admin(sim_user: TestClient) -> None:
 def test_cascade_cut_reattaches_to_root(sim_admin: TestClient) -> None:
     full = sim_admin.get("/api/sim/news/n000/cascade").json()
     assert full["n_nodes_total"] == 4 and len(full["edges"]) == 3
-    assert full["label"] == "fake"
+    assert full["label"] == "fake" and full["title"] == "Tiêu đề fake vi"
     # Cắt ở 3 giờ: u0006 (5 giờ) bị bỏ; u0005 còn cha u0001
     cut = sim_admin.get("/api/sim/news/n000/cascade?hours=3").json()
     assert [n["user_id"] for n in cut["nodes"]] == ["u0000", "u0001", "u0005"]

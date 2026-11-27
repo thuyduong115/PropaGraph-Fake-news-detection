@@ -74,7 +74,9 @@ apps/frontend/src/
                           TimeLegend, Sparkline, ResultTable, Segmented, StateView, Layout
   pages/                  Login, Explorer, GraphDetail, Results, DataReliability, About,
                           Admin, NotFound; blog/ (Blog, BlogPost)
-  components/sim/         Avatar, SimBadge, CorrectionNote (Sandbox)
+  pages/sandbox/          Overview, CascadeView, Compare, Simulator (chỉ admin)
+  components/sim/         Avatar, SimBadge, CorrectionNote, KindLegend, SandboxNav
+  api/useSimTree.ts       cây + timeline của một tin Sandbox, gọi lại khi đang lan
   api/useLive.ts          gọi lại định kỳ khi tin đang lan (không cache)
   lib/                    tree (bố cục radial d3-hierarchy), timeScale, format, markdown
   content/                results.md, data_reliability.md (nhóm viết)

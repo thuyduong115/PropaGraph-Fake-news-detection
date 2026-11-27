@@ -28,7 +28,7 @@ database mô phỏng (Postgres), không ghi `artifacts/`. Đăng nhập và quy�
 | GET | `/api/sim/news/{id}` | user | tin + danh sách lượt chia sẻ lại (`account`, `parent_user_id`, `t_h`) | xong |
 | GET | `/api/sim/overview?lang=` | admin | `n_news`, `n_running`, `n_high_risk` (`prob_fake > threshold`), danh sách xếp theo điểm trên phần cây đã hiện | xong |
 | GET | `/api/sim/news/{id}/story` | admin | các bản ngôn ngữ của cùng câu chuyện (cùng `pair_id`, nhãn, lượt chạy), vi trước | xong |
-| GET | `/api/sim/news/{id}/cascade?hours=` | admin | cây đã hiện: `nodes[{id, user_id, display_name, kind, depth, t_rel_h, parent}]`, `edges`; có `hours` thì cắt như `cut_time` | xong |
+| GET | `/api/sim/news/{id}/cascade?hours=` | admin | `title`, `label`, `scenario`, `correction_after_h`, `running`; cây đã hiện: `nodes[{id, user_id, display_name, kind, depth, t_rel_h, parent}]`, `edges`; có `hours` thì cắt như `cut_time` | xong |
 | GET | `/api/sim/news/{id}/timeline` | admin | mốc `[0.5, 1, 2, 3, 6, 12, 24, null]`: `n_nodes_used`, `prob_fake` (`null` khi chưa có model); một lần forward | xong |
 | GET | `/api/sim/news/{id}/score?hours=` | admin | `{prob_fake, n_nodes_used, n_nodes_total, cutoff_h, model}`; **503** khi chưa có model | xong |
 | GET | `/api/sim/topics` | admin | 15 chủ đề có sẵn (`pair_id`, tiêu đề vi/en) để chọn khi chạy simulator | xong |

@@ -66,7 +66,8 @@
     "legend": "Propagation tree legend",
     "legendRoot": "News item (root)",
     "legendTime": "Share-time colour scale (same for every tree)",
-    "legendSize": "Larger node: shared onward more"
+    "legendSize": "Larger node: shared onward more",
+    "accountTitle": "{{name}}, shared after {{time}}, {{degree}} further shares"
   },
   "detail": {
     "back": "Graph list",
@@ -222,6 +223,32 @@
       "ordinary": "Ordinary user",
       "factchecker": "Fact-checker",
       "unknown": "Unknown"
+    },
+    "scenarios": {
+      "bot_burst": {
+        "name": "Bot burst",
+        "desc": "The creator bot posts a false story and 14 to 24 bots reshare it within about 10 minutes. Star-shaped tree."
+      },
+      "influencer_organic": {
+        "name": "Influencer, organic",
+        "desc": "A large influencer posts a false story that spreads through followers. Large tree, no bots."
+      },
+      "ordinary_slow": {
+        "name": "Ordinary user, slow",
+        "desc": "An ordinary user posts a false story. Delays are long and most cascades die early."
+      },
+      "outlet": {
+        "name": "News outlet",
+        "desc": "A news outlet posts a true story that spreads steadily through followers."
+      },
+      "bot_amplified_real": {
+        "name": "True story amplified by bots",
+        "desc": "Bots reshare an outlet's true story, so the tree is star-shaped like a false one."
+      },
+      "influencer_real": {
+        "name": "Influencer, true story",
+        "desc": "An influencer posts a true story that spreads organically."
+      }
     }
   },
   "blog": {
@@ -245,5 +272,65 @@
     "factchecker": "Fact-checker",
     "correction": "{{who}} posted a correction {{after}} after publication: this claim has been disputed.",
     "back": "Feed"
+  },
+  "sandbox": {
+    "navLabel": "Sandbox section",
+    "navOverview": "Overview",
+    "navSimulator": "Simulator",
+    "title": "Sandbox: spread monitor",
+    "lead": "Posts in the simulated network, ranked by the risk score the model gives the part of the tree shown so far. Open a title to see its tree and drag the time slider.",
+    "kpiNews": "Posts",
+    "kpiRunning": "Spreading",
+    "kpiRisk": "High risk (above {{threshold}})",
+    "modelNote": "Scores come from model {{model}} after quantile-mapping the simulated profiles onto the UPFD user distribution. For illustration only.",
+    "noModel": "No profile model is loaded, so there are no scores. Trees and the time slider still work.",
+    "tableCaption": "Simulated posts ranked by risk score",
+    "col": {
+      "title": "Title",
+      "lang": "Language",
+      "label": "Label",
+      "scenario": "Scenario",
+      "nodes": "Nodes",
+      "risk": "Risk score"
+    },
+    "hard": "hard",
+    "back": "Sandbox overview",
+    "backTree": "Back to the tree",
+    "elapsed": "playing, {{time}} of simulated time so far",
+    "compare": "Compare vi/en",
+    "openBlog": "View on the blog",
+    "legendSource": "Thick outline: the posting account",
+    "correctionMark": "Fact-checker correction after {{after}}",
+    "source": "Posted by",
+    "correction": "Correction",
+    "noCorrection": "None (true story)",
+    "correctionAfter": "after {{after}}",
+    "model": "Scoring model",
+    "scoreNote": "The trees and profiles come from fixed rules the team wrote, so a correct guess here proves nothing. The project's figures come from Replay mode (the Graphs page) and the notebook.",
+    "compareTitle": "One story, two languages",
+    "nodesSeen": "Nodes seen",
+    "compareNote": "The two versions spread independently among users of each language. Each score comes from the profile model on that version's tree; the system has no E9 model yet for scoring by title.",
+    "simTitle": "Simulator",
+    "simLead": "Pick a scenario to generate a new story in both Vietnamese and English. Reshares appear on a simulated clock, so the tree grows while the audience watches.",
+    "scenario": "Scenario",
+    "topic": "Topic",
+    "topicRandom": "Random",
+    "topicHint": "Post text comes from the template post on the same topic; the system does not accept typed text.",
+    "customBots": "Choose the number of amplifier bots",
+    "botsDefault": "Bots: scenario default",
+    "bots_one": "{{count}} bot",
+    "bots_other": "{{count}} bots",
+    "botsHint": "Unchecked: the scenario default, 14 to 24 bots for the two bot scenarios and 0 for the others.",
+    "speed": "Playback speed",
+    "speedOption": "1 simulated hour = {{seconds}} s",
+    "seed": "Seed",
+    "seedPlaceholder": "Empty: random",
+    "run": "Run scenario",
+    "running": "Generating…",
+    "reset": "Delete generated posts",
+    "resetConfirm": "Delete every post the simulator generated? The 60 built-in posts stay.",
+    "resetDone_one": "Deleted {{count}} post.",
+    "resetDone_other": "Deleted {{count}} posts.",
+    "runFailed": "Could not run: {{message}}"
   }
 }
