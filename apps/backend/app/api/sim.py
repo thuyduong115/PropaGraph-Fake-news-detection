@@ -17,6 +17,8 @@ from app.core.registry import Registry
 from app.schemas.sim import (
     Account,
     AdminNews,
+    CampaignRequest,
+    CampaignResponse,
     Cascade,
     CascadeNode,
     Correction,
@@ -310,3 +312,28 @@ def reset(sim: SimDep) -> dict[str, int]:
         return {"removed": _ready(sim).reset_runs()}
     except SQLAlchemyError as exc:
         raise HTTPException(status_code=503, detail="Mất kết nối database mô phỏng") from exc
+
+
+@router.post("/bots/campaign", response_model=CampaignResponse, dependencies=admin)
+def bot_campaign(sim: SimDep, body: CampaignRequest) -> CampaignResponse:
+    """Trại bot: tạo tài khoản bot mới, bot đầu tiên đăng tin giả (bản vi + en), các bot còn
+    lại chia sẻ ồ ạt trong vài phút đầu (kịch bản bot_burst với nguồn và bot khuếch đại mới)."""
+    import random as _random
+
+    seed = body.seed if body.seed is not None else _random.SystemRandom().randrange(1_000_000)
+    try:
+        bots = _ready(sim).spawn_bots(body.n_new_bots, _random.Random(seed))
+        ids = sim.run(
+            "bot_burst",
+            seed,
+            len(bots) - 1,
+            body.sec_per_sim_hour,
+            body.pair_id,
+            source=bots[0],
+            amplifiers=bots[1:],
+        )
+    except NotFound as exc:
+        raise HTTPException(status_code=404, detail=f"Không có chủ đề {body.pair_id}") from exc
+    except SQLAlchemyError as exc:
+        raise HTTPException(status_code=503, detail="Mất kết nối database mô phỏng") from exc
+    return CampaignResponse(run_id=ids[0][:-2], news_ids=ids, bots=[_account(sim, b) for b in bots])

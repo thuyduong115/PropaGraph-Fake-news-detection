@@ -63,9 +63,10 @@ apps/backend/app/
   services/inference.py   nạp model + đồ thị demo, xác suất fake theo label_map
   services/sim_db.py      bảng Sandbox (users, follows, news, shares, sim_runs), seed CSV
   services/sim_engine.py  Independent Cascade có độ trễ, port từ tools/sim/
-  services/sim.py         đồng hồ phát lại, dựng cây, ánh xạ phân vị, chấm điểm
+  services/sim.py         đồng hồ phát lại, dựng cây, ánh xạ phân vị, chấm điểm, tạo bot
+  services/social.py      thành viên (scrypt), bài, thích, chia sẻ lại, theo dõi
   api/                    health, auth, models, graphs (datasets, timeline), predict,
-                          results, admin, sim
+                          results, admin, sim, social
 apps/backend/tests/            41 test: API, auth, graphs, results, check_artifacts
 apps/frontend/src/
   api/                    client (cookie cùng origin), useApi (cache theo URL), types

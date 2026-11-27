@@ -40,6 +40,7 @@ TIMELINE_H: tuple[float | None, ...] = (0.5, 1, 2, 3, 6, 12, 24, None)
 """Mốc của thanh trượt Sandbox (plan: Δ giờ 0,5 → 24, thêm `null` = toàn bộ cây)."""
 
 CORRECTION_KIND = "factchecker"
+HUMAN_KINDS = ("ordinary", "influencer", "outlet", "member")
 
 
 class SimUnavailable(RuntimeError):
@@ -113,6 +114,7 @@ class SimStore:
     user_index: dict[str, int] = field(default_factory=dict)
     followers: dict[str, list[str]] = field(default_factory=dict)
     features: Any = None  # torch.Tensor (n_user, 10) sau ánh xạ phân vị
+    reg: Any = None  # Registry: cần để ánh xạ lại đặc trưng khi có tài khoản mới
     _score_cache: dict[tuple[str, int, float | None], tuple[float, int]] = field(
         default_factory=dict
     )
@@ -127,7 +129,7 @@ class SimStore:
         model_key: str,
         autoseed: bool = True,
     ) -> SimStore:
-        store = cls(model_key=model_key)
+        store = cls(model_key=model_key, reg=reg)
         if not url:
             store.notes.append("Sandbox tắt (DATABASE_URL trống).")
             return store
@@ -160,9 +162,78 @@ class SimStore:
         for a, b in sorted(edges):
             self.followers.setdefault(b, []).append(a)
 
-    def _map_features(self, reg: Registry) -> None:
+    def refresh_users(self) -> None:
+        """Nạp lại users/follows sau khi thêm tài khoản (thành viên, bot) rồi ánh xạ lại."""
+        self._load_users()
+        self._score_cache.clear()
+        if self.reg is not None:
+            self._map_features(self.reg, quiet=True)
+
+    def clear_scores(self, news_id: str) -> None:
+        """Bỏ điểm đã tính của một tin khi cây của nó đổi (thành viên chia sẻ / bỏ chia sẻ)."""
+        for k in [k for k in self._score_cache if k[0] == news_id]:
+            del self._score_cache[k]
+
+    def next_user_ids(self, n: int) -> list[str]:
+        nums = [int(u[1:]) for u in self.users if u[1:].isdigit()]
+        start = max(nums, default=-1) + 1
+        return [f"u{i:04d}" for i in range(start, start + n)]
+
+    def spawn_bots(self, n: int, rng: random.Random) -> list[str]:
+        """Tạo `n` tài khoản bot mới (hồ sơ kiểu bot của bộ sinh), cho chúng theo dõi nhau và
+        theo dõi đại trà 40 người. Trả user_id theo thứ tự tạo."""
+        ids = self.next_user_ids(n)
+        handles = {u["handle"] for u in self.users.values()}
+        humans = sorted(u for u, r in self.users.items() if r["kind"] in HUMAN_KINDS)
+        now = datetime.now(timezone.utc).isoformat()
+        rows, edges = [], set()
+        for uid in ids:
+            while True:
+                base = rng.choice(["tin_nhanh", "news_now", "hot_hai_lam", "tin_soc"])
+                handle = f"{base}_{rng.randint(1000, 9999)}"
+                if handle not in handles:
+                    handles.add(handle)
+                    break
+            rows.append(
+                {
+                    "user_id": uid,
+                    "kind": "bot",
+                    "handle": handle,
+                    "display_name": handle,
+                    "lang": rng.choice(["vi", "vi", "both", "en"]),
+                    "verified": 0,
+                    "geo_enabled": 0,
+                    "followers": rng.randint(0, 20),
+                    "friends": rng.randint(400, 2000),
+                    "statuses": rng.randint(0, 50),
+                    "favourites": rng.randint(0, 10),
+                    "lists": 0,
+                    "account_age_months": 0,
+                    "name_words": 1,
+                    "desc_words": rng.randint(0, 2),
+                    "created_at": now,
+                }
+            )
+        for a in ids:
+            for b in ids:
+                if a != b:
+                    edges.add((a, b))
+            for v in rng.sample(humans, min(40, len(humans))):
+                edges.add((a, v))
+        assert self.engine is not None
+        with self.engine.begin() as c:
+            c.execute(insert(db.users), rows)
+            c.execute(
+                insert(db.follows), [{"follower_id": a, "followee_id": b} for a, b in sorted(edges)]
+            )
+        self.refresh_users()
+        return ids
+
+    def _map_features(self, reg: Registry, quiet: bool = False) -> None:
         lm = reg.models.get(self.model_key)
         if lm is None:
+            if quiet:
+                return
             self.notes.append(
                 f"Chưa nạp model {self.model_key}: Sandbox chỉ xem cây, chưa chấm điểm."
             )
@@ -314,6 +385,8 @@ class SimStore:
         n_bots: int | None,
         sec_per_sim_hour: float,
         pair_id: str | None,
+        source: str | None = None,
+        amplifiers: list[str] | None = None,
     ) -> list[str]:
         """Sinh một câu chuyện mới (bản vi + en) theo kịch bản; trả `news_id` của hai bản.
 
@@ -349,10 +422,11 @@ class SimStore:
         }
         popular = sorted(by_kind["ordinary"], key=lambda u: -human_fol.get(u, 0))[:30]
         top_infl = sorted(by_kind["influencer"], key=lambda u: -human_fol.get(u, 0))[:3]
-        amplifiers = sorted(
-            u for u, k in kinds.items() if k == "bot" and u != sim_engine.CREATOR_BOT
-        )
-        src = sim_engine.pick_source(rng, scenario, by_kind["outlet"], top_infl, popular)
+        if amplifiers is None:
+            amplifiers = sorted(
+                u for u, k in kinds.items() if k == "bot" and u != sim_engine.CREATOR_BOT
+            )
+        src = source or sim_engine.pick_source(rng, scenario, by_kind["outlet"], top_infl, popular)
         corr = sim_engine.correction_hours(rng, label)
 
         run_id = f"r{n_runs + 1:03d}"
@@ -426,6 +500,7 @@ class SimStore:
         assert self.engine is not None
         with self.engine.begin() as c:
             if ids:
+                c.execute(delete(db.likes).where(db.likes.c.news_id.in_(ids)))
                 c.execute(delete(db.shares).where(db.shares.c.news_id.in_(ids)))
                 c.execute(delete(db.news).where(db.news.c.news_id.in_(ids)))
             c.execute(delete(db.sim_runs))

@@ -34,6 +34,7 @@ database mô phỏng (Postgres), không ghi `artifacts/`. Đăng nhập và quy�
 | GET | `/api/sim/topics` | admin | 15 chủ đề có sẵn (`pair_id`, tiêu đề vi/en) để chọn khi chạy simulator | xong |
 | POST | `/api/sim/run` | admin | body `{scenario, n_bots?, seed?, sec_per_sim_hour=10, pair_id?}` → `{run_id, news_ids}`: sinh bản vi + en, lượt chia sẻ hiện dần theo đồng hồ | xong |
 | POST | `/api/sim/reset` | admin | xoá mọi tin do simulator sinh, giữ 60 tin nạp sẵn → `{removed}` | xong |
+| POST | `/api/sim/bots/campaign` | admin | body `{n_new_bots=20, seed?, sec_per_sim_hour=10, pair_id?}`: tạo tài khoản bot mới, bot đầu đăng tin giả (vi + en), các bot còn lại chia sẻ ồ ạt → `{run_id, news_ids, bots}` | xong |
 | POST | `/api/sim/score/title` | admin | chấm tiêu đề bằng model E9 (e5 + profile) | chưa làm (S-5) |
 
 Mã lỗi: `401` chưa đăng nhập, `403` sai vai trò, `404` dataset/gid/bảng/hình không có, `422`
@@ -102,3 +103,20 @@ Theo tên file trong `tables/` (`services/results.py`):
 | `results` (`results.csv`) | `summary` | Kết quả |
 | `graph_meta` | `meta` | không hiển thị |
 | còn lại | `reliability` | Độ tin cậy dữ liệu |
+
+## Cổng mạng xã hội mô phỏng (`/api/social`)
+
+Thành viên đăng ký và đăng nhập riêng (cookie `propagraph_member`), không dùng tài khoản
+console. Response không có loại tài khoản (bot, báo…) và nhãn thật/giả.
+
+| Method | Path | Quyền | Mô tả |
+| --- | --- | --- | --- |
+| POST | `/api/social/register` | công khai | `{username (3–20, chữ/số/_), password (≥ 6), display_name, lang}` → 201, đặt cookie; 409 khi trùng tên hoặc trùng handle có sẵn |
+| POST | `/api/social/login`, `/logout`; GET `/me` | công khai | đăng nhập, đăng xuất, thành viên hiện tại (`profile = null` khi chưa đăng nhập) |
+| GET | `/api/social/timeline?tab=for_you\|following&lang=` | thành viên | bài mới nhất trước; `following`: bài do người mình theo dõi đăng hoặc chia sẻ lại |
+| GET | `/api/social/posts/{id}` | thành viên | bài + danh sách chia sẻ lại (người chia sẻ, chia sẻ từ ai, sau bao lâu) |
+| GET | `/api/social/users/{handle}` | thành viên | hồ sơ + bài đã đăng hoặc chia sẻ |
+| GET | `/api/social/sidebar` | thành viên | bài đang lan nhiều nhất, gợi ý theo dõi |
+| POST | `/api/social/posts` | thành viên | `{text ≤ 280, lang}`: bài mới, `label = "unlabeled"` |
+| POST | `/api/social/posts/{id}/like`, `/repost` | thành viên | bật/tắt → `{on, count}`. Chia sẻ lại thêm một node vào cây (cha = người mình theo dõi đã chia sẻ sớm nhất, không có thì là người đăng); 409 khi chia sẻ bài của mình hoặc bỏ chia sẻ khi đã có người chia sẻ tiếp |
+| POST | `/api/social/users/{user_id}/follow` | thành viên | bật/tắt theo dõi → `{on, count}` |

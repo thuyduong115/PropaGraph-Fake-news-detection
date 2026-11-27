@@ -146,6 +146,19 @@ class RunRequest(BaseModel):
     )
 
 
+class CampaignRequest(BaseModel):
+    n_new_bots: int = Field(default=20, ge=2, le=60, description="Số tài khoản bot tạo mới")
+    seed: int | None = Field(default=None, ge=0)
+    sec_per_sim_hour: float = Field(default=10, gt=0, le=3600)
+    pair_id: str | None = Field(default=None, max_length=16)
+
+
+class CampaignResponse(BaseModel):
+    run_id: str
+    news_ids: list[str]
+    bots: list[Account]
+
+
 class RunResponse(BaseModel):
     run_id: str
     news_ids: list[str]

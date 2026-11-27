@@ -81,7 +81,8 @@ Mọi endpoint nằm dưới `/api`. Bảng đầy đủ ở docs/development.md
 | `POST /api/predict` trên `gid` có sẵn trong đồ thị demo | Endpoint huấn luyện, upload model hay upload đồ thị |
 | `/api/auth/*`: đăng nhập hai tài khoản cấu hình (docs/accounts.md) | Bảng người dùng, đăng ký tài khoản, lưu mật khẩu vào file |
 | `/api/admin/status`, `POST /api/admin/reload` (chỉ đọc lại artifacts) | Endpoint ghi vào `artifacts/` |
-| `/api/sim/*`; `POST /api/sim/run`, `/reset` ghi vào database mô phỏng | Endpoint nhận nội dung tin do người dùng gõ (tin mới lấy nội dung từ tin mẫu cùng chủ đề) |
+| `/api/sim/*`; `POST /api/sim/run`, `/reset`, `/bots/campaign` ghi vào database mô phỏng |
+| `/api/social/*`: thành viên đăng ký, đăng bài ngắn, thích, chia sẻ lại, theo dõi trong mạng mô phỏng | Đăng lên nền tảng thật; dùng bài thành viên làm số liệu | Endpoint nhận nội dung tin do người dùng gõ (tin mới lấy nội dung từ tin mẫu cùng chủ đề) |
 
 Định dạng `samples/<dataset>.json` và nhóm bảng kết quả: `docs/api.md`.
 

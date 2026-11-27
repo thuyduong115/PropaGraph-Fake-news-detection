@@ -115,6 +115,27 @@ sim_runs = Table(
 )
 
 
+accounts = Table(
+    # Thành viên đăng ký ở cổng mạng xã hội mô phỏng (/api/social). Mỗi tài khoản gắn với một
+    # dòng `users` (kind = "member") để lượt chia sẻ của họ đi vào cây lan truyền.
+    # Mật khẩu chỉ lưu dạng băm scrypt có salt (services/social.py).
+    "accounts",
+    meta,
+    Column("username", String(32), primary_key=True),
+    Column("user_id", String(16), ForeignKey("users.user_id"), nullable=False, unique=True),
+    Column("password_hash", String(200), nullable=False),
+    Column("created_at", String(40), nullable=False),
+)
+
+likes = Table(
+    "likes",
+    meta,
+    Column("user_id", String(16), ForeignKey("users.user_id"), primary_key=True),
+    Column("news_id", String(16), ForeignKey("news.news_id"), primary_key=True),
+    Column("created_at", String(40), nullable=False),
+)
+
+
 def make_engine(url: str) -> Engine:
     connect_args: dict[str, Any] = {}
     if url.startswith("postgresql"):
@@ -193,7 +214,7 @@ def seed_from_csv(engine: Engine, sim_dir: Path) -> dict[str, int]:
         for r in _read(sim_dir / "shares.csv")
     ]
     with engine.begin() as c:
-        for t in (sim_runs, shares, news, follows, users):
+        for t in (likes, accounts, sim_runs, shares, news, follows, users):
             c.execute(delete(t))
         c.execute(insert(users), rows_u)
         c.execute(insert(follows), rows_f)

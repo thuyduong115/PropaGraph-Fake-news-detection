@@ -9,7 +9,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import __version__
-from app.api import admin, auth, graphs, health, models, predict, results, sim
+from app.api import admin, auth, graphs, health, models, predict, results, sim, social
 from app.core.auth import Authenticator
 from app.core.config import Settings, get_settings
 from app.core.registry import Registry
@@ -48,7 +48,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_methods=["GET", "POST"],
         allow_headers=["Content-Type"],
     )
-    for module in (health, auth, models, graphs, predict, results, admin, sim):
+    for module in (health, auth, models, graphs, predict, results, admin, sim, social):
         app.include_router(module.router, prefix="/api")
     return app
 

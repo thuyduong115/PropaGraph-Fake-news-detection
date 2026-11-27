@@ -76,6 +76,29 @@ class Authenticator:
         sig = _b64(hmac.new(self._key, body.encode(), hashlib.sha256).digest())
         return f"{body}.{sig}"
 
+    # ---- phiên thành viên của cổng mạng xã hội mô phỏng (/api/social), cookie riêng ----
+    def issue_member(self, user_id: str, now: float | None = None) -> str:
+        payload = {"m": user_id, "exp": int((now or time.time()) + self.session_seconds)}
+        body = _b64(json.dumps(payload, separators=(",", ":")).encode())
+        sig = _b64(hmac.new(self._key, b"member." + body.encode(), hashlib.sha256).digest())
+        return f"{body}.{sig}"
+
+    def read_member(self, token: str | None, now: float | None = None) -> str | None:
+        if not token or "." not in token:
+            return None
+        body, sig = token.rsplit(".", 1)
+        expected = _b64(hmac.new(self._key, b"member." + body.encode(), hashlib.sha256).digest())
+        if not hmac.compare_digest(sig, expected):
+            return None
+        try:
+            payload = json.loads(_unb64(body))
+        except (ValueError, json.JSONDecodeError):
+            return None
+        if payload.get("exp", 0) < (now or time.time()):
+            return None
+        user_id = payload.get("m")
+        return user_id if isinstance(user_id, str) else None
+
     def read(self, token: str | None, now: float | None = None) -> Principal | None:
         if not token or "." not in token:
             return None

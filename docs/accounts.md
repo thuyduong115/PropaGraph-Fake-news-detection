@@ -38,3 +38,11 @@ và `AUTH_SECRET` để dạng `<...>`, sao chép thành `.env` rồi điền.
 | `/api/admin/*` | 401 | 403 | có |
 
 Quyền kiểm tra ở backend (`api/deps.py`). Frontend chỉ ẩn menu và trang.
+
+## Thành viên cổng mạng xã hội mô phỏng
+
+Cổng `/social` có đăng ký và đăng nhập riêng (quyết định 28/11, `docs/open_questions.md` #14).
+Tài khoản lưu trong bảng `accounts` của database mô phỏng, mật khẩu băm scrypt có salt
+(`services/social.py`), không lưu dạng rõ. Mỗi thành viên là một tài khoản `users` kind
+`member` trong mạng mô phỏng. Không có tài khoản thành viên mặc định: đăng ký trên giao diện.
+Xoá volume `propagraph_simdb` là xoá hết thành viên.
