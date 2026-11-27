@@ -118,7 +118,7 @@ sim_runs = Table(
 def make_engine(url: str) -> Engine:
     connect_args: dict[str, Any] = {}
     if url.startswith("postgresql"):
-        connect_args["connect_timeout"] = 3
+        connect_args["connect_timeout"] = 10
     return create_engine(url, pool_pre_ping=True, connect_args=connect_args)
 
 

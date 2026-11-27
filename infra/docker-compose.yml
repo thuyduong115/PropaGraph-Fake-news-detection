@@ -1,5 +1,5 @@
 # Chạy từ gốc repo. Đường dẫn trong file tính từ infra/.
-#   docker compose -f infra/docker-compose.yml up --build   frontend :8080, backend :8000
+#   docker compose --env-file .env -f infra/docker-compose.yml up --build   frontend :8080, backend :8000
 #   python tools/run.py db                                   chỉ database mô phỏng (cổng 5433)
 # Windows: run.py db gọi `wsl docker compose ...`; cổng 5433 tự chuyển về Windows.
 name: propagraph

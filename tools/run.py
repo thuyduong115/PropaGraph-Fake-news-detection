@@ -27,7 +27,14 @@ BIN = VENV / ("Scripts" if os.name == "nt" else "bin")
 BACKEND = ROOT / "apps" / "backend"
 LINT_PATHS = ["apps/backend", "tools"]
 WEB = ROOT / "apps" / "frontend"
-COMPOSE = ["docker", "compose", "-f", "infra/docker-compose.yml"]
+# compose chạy với -f infra/... sẽ tìm infra/.env; chỉ rõ .env ở gốc repo nếu có.
+COMPOSE = [
+    "docker",
+    "compose",
+    *(["--env-file", ".env"] if (ROOT / ".env").is_file() else []),
+    "-f",
+    "infra/docker-compose.yml",
+]
 
 
 def _py() -> str:

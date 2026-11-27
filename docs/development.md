@@ -29,7 +29,7 @@ propagraph/
 ├── README.md                     ← giới thiệu cho người đọc ngoài
 ├── AGENTS.md                     ← tóm tắt quy tắc cho coding agent (tạo ở P0)
 ├── Makefile                      ← make setup | dev | test | lint | db | docker
-├── .env.example
+├── .env.example                  ← mẫu cấu hình (cấu trúc + chú thích); giá trị thật ở .env, không commit
 ├── infra/docker-compose.yml      ← db (Postgres Sandbox), backend, frontend
 ├── notebooks/
 │   └── DACN2_v2.ipynb            ← KHÔNG commit (gitignore), chỉ giữ trên máy; nguồn sự thật của mọi số liệu; chạy trên Colab
@@ -227,6 +227,7 @@ Cập nhật 28/11/2026. Chi tiết từng task: [`BACKLOG.md`](../BACKLOG.md).
 ```bash
 # 0. lần đầu: .venv + thư viện backend, npm install, pre-commit
 python tools/run.py setup
+cp .env.example .env    # rồi điền các giá trị <...>; .env không commit
 # 1. dữ liệu: tải export/ từ Drive (VKU-Study/DACN2/v2/export) về ./artifacts
 python tools/check_artifacts.py --skip-models   # bỏ --skip-models khi đã có model
 #    chưa có export: sinh dữ liệu GIẢ để làm giao diện, rồi đặt ARTIFACTS_DIR=.cache/dev-artifacts trong .env

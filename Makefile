@@ -24,8 +24,11 @@ check:
 web:
 	$(PY) tools/run.py web
 
+# compose chạy với -f infra/... sẽ tìm infra/.env, nên chỉ rõ .env ở gốc repo
+COMPOSE = docker compose --env-file .env -f infra/docker-compose.yml
+
 docker:
-	docker compose -f infra/docker-compose.yml up --build
+	$(COMPOSE) up --build
 
 db:
-	docker compose -f infra/docker-compose.yml up -d db
+	$(COMPOSE) up -d db

@@ -13,6 +13,9 @@ Postgres chỉ chứa mạng xã hội mô phỏng của chế độ Sandbox, kh
 Mật khẩu mặc định ở trên **chỉ dùng trên máy phát triển và buổi demo nội bộ**. Khi chạy ở nơi
 người ngoài truy cập được, đổi cả hai mật khẩu và đặt `AUTH_SECRET` trong `.env`.
 
+Giá trị thật nằm trong `.env` ở gốc repo (không commit). `.env.example` chỉ là mẫu: mật khẩu
+và `AUTH_SECRET` để dạng `<...>`, sao chép thành `.env` rồi điền.
+
 ## Cấu hình liên quan
 
 | Biến | Mặc định | Ý nghĩa |

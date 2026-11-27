@@ -97,6 +97,8 @@ cảnh báo "dữ liệu giả".
 ```bash
 # 1. Cài đặt lần đầu: môi trường ảo .venv, thư viện backend, thư viện frontend
 python tools/run.py setup
+#    Cấu hình: sao chép mẫu rồi điền các giá trị <...> (mật khẩu, AUTH_SECRET)
+cp .env.example .env
 #    PyTorch và PyTorch Geometric bản CPU, đúng phiên bản mô hình yêu cầu
 .venv/Scripts/python -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu   # Linux/macOS: .venv/bin/python
 .venv/Scripts/python -m pip install -e "apps/backend[ml]"
@@ -113,7 +115,7 @@ cd apps/frontend && npm run dev  # frontend http://localhost:5173
 ```
 
 Đăng nhập bằng tài khoản thử ở [`docs/accounts.md`](docs/accounts.md). Có thể chạy bằng Docker
-(`docker compose -f infra/docker-compose.yml up --build`, giao diện ở `http://localhost:8080`); cấu hình Docker đã có nhưng
+(`docker compose --env-file .env -f infra/docker-compose.yml up --build`, giao diện ở `http://localhost:8080`); cấu hình Docker đã có nhưng
 chưa được kiểm thử đầy đủ với PyTorch.
 
 **Kiểm thử:**

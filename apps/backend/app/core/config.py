@@ -9,13 +9,16 @@ from typing import Annotated
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
-# apps/backend/app/core/config.py → gốc repo
-REPO_ROOT = Path(__file__).resolve().parents[4]
+# Trong repo: apps/backend/app/core/config.py → gốc repo (parents[4]). Trong image Docker file
+# nằm ở /app/app/core/config.py, không đủ 5 cấp: lấy /app (ARTIFACTS_DIR khi đó là tuyệt đối).
+_HERE = Path(__file__).resolve()
+REPO_ROOT = _HERE.parents[4] if len(_HERE.parents) > 4 else _HERE.parents[2]
 
 
 class Settings(BaseSettings):
-    # .env ở gốc repo khi chạy từ apps/backend/, hoặc .env cạnh nơi chạy
-    model_config = SettingsConfigDict(env_file=("../.env", ".env"), extra="ignore")
+    # .env ở gốc repo (tính từ vị trí file này, không phụ thuộc thư mục đang chạy); biến môi
+    # trường thật (Docker) ghi đè giá trị trong .env.
+    model_config = SettingsConfigDict(env_file=REPO_ROOT / ".env", extra="ignore")
 
     artifacts_dir: Path = Path("artifacts")
     device: str = "cpu"
@@ -33,7 +36,7 @@ class Settings(BaseSettings):
 
     # Chế độ Sandbox (mạng xã hội mô phỏng Hải Lam): Postgres chạy bằng docker compose (service
     # `db`, cổng 5433). Trống = tắt Sandbox. Test dùng `sqlite:///...` tạm.
-    database_url: str = "postgresql+psycopg://propagraph:propagraph@localhost:5433/propagraph_sim"
+    database_url: str = "postgresql+psycopg://propagraph:propagraph@127.0.0.1:5433/propagraph_sim"
     # Tạo bảng và nạp artifacts/sim/*.csv khi bảng `sim_users` còn trống
     sim_autoseed: bool = True
     # Model chấm điểm Sandbox: `<dataset>_profile` (mô phỏng không có embedding bert)
