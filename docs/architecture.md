@@ -21,7 +21,7 @@ Chế độ Replay (UPFD, số liệu của đồ án):
 Chế độ Sandbox (mạng xã hội hư cấu Hải Lam, chỉ minh họa):
 
 ```text
-scripts/sim/gen_propagraph_sim.py ─► artifacts/sim/*.csv ─(seed khi bảng trống)─► Postgres
+tools/sim/gen_propagraph_sim.py ─► artifacts/sim/*.csv ─(seed khi bảng trống)─► Postgres
                                                                                     │ ▲
 backend services/sim.py: đồng hồ phát lại, ánh xạ phân vị, model profile ◄─────────┘ │
         │                                    POST /api/sim/run ghi tin mới ──────────┘
@@ -34,7 +34,7 @@ frontend: Blog (user) · Admin Sandbox (admin)
 | Thành phần | Công nghệ | Ghi chú |
 | --- | --- | --- |
 | Notebook | Colab, PyTorch Geometric | Nguồn sự thật của số liệu; không chạy trong repo |
-| `scripts/check_artifacts.py` | Python stdlib | Chạy trước backend; không cần torch để kiểm tra file |
+| `tools/check_artifacts.py` | Python stdlib | Chạy trước backend; không cần torch để kiểm tra file |
 | Backend | FastAPI, pydantic-settings, torch + torch_geometric (CPU) | Không DB, không hàng đợi; trạng thái chỉ là artifacts đã nạp trong RAM |
 | Frontend | Vite + React + TypeScript | Client sinh từ OpenAPI; không CDN ngoài khi build |
 | Database Sandbox | Postgres 16 (`docker compose` service `db`), SQLAlchemy Core + psycopg | Chỉ chứa mạng xã hội mô phỏng; backend tự seed từ `artifacts/sim/*.csv` |
@@ -53,7 +53,7 @@ frontend: Blog (user) · Admin Sandbox (admin)
 Xem docs/development.md §2. Hiện trạng 12/11/2026:
 
 ```text
-backend/app/
+apps/backend/app/
   main.py                 FastAPI, CORS, lifespan nạp Registry
   core/config.py          Settings (ARTIFACTS_DIR tính từ gốc repo, AUTH_*)
   core/registry.py        nạp model card, samples, bảng, hình MỘT LẦN; model .pt: P1-1
@@ -62,12 +62,12 @@ backend/app/
   services/results.py     đọc tables/*.csv, results.csv, figs/*.png (giữ nguyên chuỗi)
   services/inference.py   nạp model + đồ thị demo, xác suất fake theo label_map
   services/sim_db.py      bảng Sandbox (users, follows, news, shares, sim_runs), seed CSV
-  services/sim_engine.py  Independent Cascade có độ trễ, port từ scripts/sim/
+  services/sim_engine.py  Independent Cascade có độ trễ, port từ tools/sim/
   services/sim.py         đồng hồ phát lại, dựng cây, ánh xạ phân vị, chấm điểm
   api/                    health, auth, models, graphs (datasets, timeline), predict,
                           results, admin, sim
-backend/tests/            41 test: API, auth, graphs, results, check_artifacts
-frontend/src/
+apps/backend/tests/            41 test: API, auth, graphs, results, check_artifacts
+apps/frontend/src/
   api/                    client (cookie cùng origin), useApi (cache theo URL), types
   auth/                   AuthProvider, RequireAuth, RequireAdmin
   components/             PropagationTree, TimeSlider, PredictionGauge, EarlyCurve,
@@ -77,7 +77,7 @@ frontend/src/
   lib/                    tree (bố cục radial d3-hierarchy), timeScale, format, markdown
   content/                results.md, data_reliability.md (nhóm viết)
   i18n/                   vi.json (mặc định), en.json
-scripts/                  check_artifacts.py, make_dev_artifacts.py, run.py
+tools/                  check_artifacts.py, make_dev_artifacts.py, run.py
 ```
 
 ## Giao diện

@@ -42,7 +42,7 @@ tham số sai, `503` model, model card hoặc database mô phỏng chưa có.
 ## Chế độ Sandbox
 
 Dữ liệu: `artifacts/sim/{users,follows,news,shares}.csv`, sinh bằng
-`scripts/sim/gen_propagraph_sim.py --seed 42`. Khi khởi động, backend tạo bảng trong Postgres
+`tools/sim/gen_propagraph_sim.py --seed 42`. Khi khởi động, backend tạo bảng trong Postgres
 (`DATABASE_URL`) và nạp các CSV nếu bảng `users` còn trống (`SIM_AUTOSEED=1`).
 
 - Đồng hồ: tin nạp sẵn hiện đủ cây. Tin do `/sim/run` sinh có `elapsed_h = (bây giờ − lúc
@@ -90,7 +90,7 @@ Notebook §10 xuất theo định dạng này (đề xuất, chờ nhóm xác nh
   bộ"). Nút gốc có `depth = 0`.
 - `edges`: cặp `[cha, con]`; node không có cha được treo vào gốc khi vẽ.
 - Khoá `"synthetic": true` ở cấp ngoài cùng đánh dấu dữ liệu giả
-  (`scripts/make_dev_artifacts.py`); giao diện hiện cảnh báo. Bản export thật không có khoá này.
+  (`tools/make_dev_artifacts.py`); giao diện hiện cảnh báo. Bản export thật không có khoá này.
 
 ## Nhóm bảng kết quả
 

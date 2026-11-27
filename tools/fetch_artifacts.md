@@ -20,10 +20,10 @@ Artifacts không nằm trong git. Mỗi lần notebook xuất lại (§10), làm
 4. Kiểm tra:
 
    ```bash
-   python scripts/check_artifacts.py
+   python tools/check_artifacts.py
    ```
 
    Lệnh trả mã 0 khi đủ file và phiên bản torch/pyg đang cài khớp `model_card.json`. Chỉ muốn
-   kiểm tra file (chưa cài torch): `python scripts/check_artifacts.py --skip-versions`.
+   kiểm tra file (chưa cài torch): `python tools/check_artifacts.py --skip-versions`.
 
 Không sửa file nào trong `artifacts/`. Sai thì sửa notebook và xuất lại.

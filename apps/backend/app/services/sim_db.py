@@ -2,7 +2,7 @@
 
 Chạy trên Postgres (docker compose service `db`); test dùng SQLite tạm, nên chỉ dùng
 SQLAlchemy Core với kiểu dữ liệu chung. Bốn bảng `users`, `follows`, `news`, `shares` có đúng
-cột như `artifacts/sim/*.csv` (sinh bởi `scripts/sim/gen_propagraph_sim.py`), thêm:
+cột như `artifacts/sim/*.csv` (sinh bởi `tools/sim/gen_propagraph_sim.py`), thêm:
 
 - `news.run_id`: NULL với 60 tin nạp sẵn; mã lượt chạy với tin do `POST /api/sim/run` sinh.
 - `sim_runs`: đồng hồ phát lại của mỗi lượt chạy (giây thật cho một giờ mô phỏng).

@@ -1,7 +1,7 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
-// Dev: /api chuyển tới backend :8000. Production: nginx làm việc này (frontend/nginx.conf).
+// Dev: /api chuyển tới backend :8000. Production: nginx làm việc này (apps/frontend/nginx.conf).
 export default defineConfig({
   plugins: [react()],
   server: {

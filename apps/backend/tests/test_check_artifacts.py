@@ -1,4 +1,4 @@
-"""Test cho scripts/check_artifacts.py (BACKLOG P0-2)."""
+"""Test cho tools/check_artifacts.py (BACKLOG P0-2)."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from pathlib import Path
 
 from tests.conftest import make_fake_artifacts
 
-_SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "check_artifacts.py"
+_SCRIPT = Path(__file__).resolve().parents[3] / "tools" / "check_artifacts.py"
 _spec = importlib.util.spec_from_file_location("check_artifacts", _SCRIPT)
 ca = importlib.util.module_from_spec(_spec)
 sys.modules["check_artifacts"] = ca
@@ -83,7 +83,13 @@ def test_torch_not_installed_is_error(tmp_path: Path) -> None:
 def test_missing_version_keys_only_warn(fake_artifacts: Path) -> None:
     report = ca.check(fake_artifacts, installed=_installed({}))
     assert report.ok
-    assert len(report.warnings) == 2
+    assert len([w for w in report.warnings if "phiên bản" in w]) == 2
+
+
+def test_missing_sim_only_warns(fake_artifacts: Path) -> None:
+    report = ca.check(fake_artifacts, installed=_installed({}))
+    assert report.ok
+    assert any("sim/users.csv" in w for w in report.warnings)
 
 
 def test_main_exit_codes(fake_artifacts: Path, tmp_path: Path) -> None:

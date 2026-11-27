@@ -1,7 +1,7 @@
 # Tài khoản thử
 
 Hệ thống có hai tài khoản cấu hình bằng biến môi trường. Không có bảng người dùng (database
-Postgres chỉ chứa mạng xã hội mô phỏng của chế độ Sandbox, không chứa tài khoản đăng nhập); phiên đăng nhập là cookie httpOnly ký HMAC (`backend/app/core/auth.py`).
+Postgres chỉ chứa mạng xã hội mô phỏng của chế độ Sandbox, không chứa tài khoản đăng nhập); phiên đăng nhập là cookie httpOnly ký HMAC (`apps/backend/app/core/auth.py`).
 
 ## Tài khoản mặc định (phát triển và demo)
 

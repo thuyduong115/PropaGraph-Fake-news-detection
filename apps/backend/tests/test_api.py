@@ -63,4 +63,4 @@ def test_cors_origins_from_comma_string(tmp_path: Path) -> None:
 
 def test_relative_artifacts_dir_resolves_from_repo_root() -> None:
     s = make_settings(Path("artifacts"))
-    assert s.artifacts_path == Path(__file__).resolve().parents[2] / "artifacts"
+    assert s.artifacts_path == Path(__file__).resolve().parents[3] / "artifacts"

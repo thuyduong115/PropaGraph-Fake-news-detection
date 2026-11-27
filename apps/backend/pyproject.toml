@@ -21,7 +21,7 @@ dependencies = [
 # torch và torch_geometric PHẢI khớp model_card.json (AGENTS.md quy tắc 4). Model card ghi
 # torch 2.14.1+cu130 (Colab GPU); backend dùng bản CPU cùng phiên bản:
 #   pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
-#   pip install -e "backend[ml]"
+#   pip install -e "apps/backend[ml]"
 ml = [
   "torch==2.14.1",
   "torch_geometric==2.8.1",

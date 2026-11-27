@@ -1,6 +1,6 @@
 """Bộ mô phỏng lan truyền cho `POST /api/sim/run`.
 
-Port hàm `cascade` của `scripts/sim/gen_propagraph_sim.py` (bộ sinh đã tạo `artifacts/sim/`):
+Port hàm `cascade` của `tools/sim/gen_propagraph_sim.py` (bộ sinh đã tạo `artifacts/sim/`):
 Independent Cascade có độ trễ log-normal, bot khuếch đại nối thẳng vào gốc. Khác bản gốc ở
 một điểm: `n_bots` cho phép người trình diễn chọn số bot khuếch đại (bản gốc bốc 14–24 cho
 `bot_burst` và `bot_amplified_real`, 0 cho kịch bản khác; `n_bots=None` giữ đúng hành vi đó).

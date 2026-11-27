@@ -1,14 +1,15 @@
 """Chạy các lệnh phát triển trên mọi hệ điều hành (thay cho Makefile trên Windows).
 
-python scripts/run.py setup    # tạo .venv, cài backend + công cụ dev, cài pre-commit hook
-python scripts/run.py lint     # ruff check + black --check
-python scripts/run.py format   # ruff --fix + black
-python scripts/run.py test     # pytest backend
-python scripts/run.py dev      # uvicorn --reload trên :8000
-python scripts/run.py check    # scripts/check_artifacts.py
-python scripts/run.py web      # typecheck + build frontend
-python scripts/run.py devdata  # sinh artifacts GIẢ vào .cache/dev-artifacts
-(frontend dev: cd frontend && npm run dev  → :5173)
+python tools/run.py setup    # tạo .venv, cài backend + công cụ dev, cài pre-commit hook
+python tools/run.py lint     # ruff check + black --check
+python tools/run.py format   # ruff --fix + black
+python tools/run.py test     # pytest backend
+python tools/run.py dev      # uvicorn --reload trên :8000
+python tools/run.py check    # tools/check_artifacts.py
+python tools/run.py web      # typecheck + build frontend
+python tools/run.py devdata  # sinh artifacts GIẢ vào .cache/dev-artifacts
+python tools/run.py db       # bật Postgres của chế độ Sandbox (Windows: qua WSL), cổng 5433
+(frontend dev: cd apps/frontend && npm run dev  → :5173)
 """
 
 from __future__ import annotations
@@ -23,8 +24,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 VENV = ROOT / ".venv"
 BIN = VENV / ("Scripts" if os.name == "nt" else "bin")
-LINT_PATHS = ["backend", "scripts"]
-WEB = ROOT / "frontend"
+BACKEND = ROOT / "apps" / "backend"
+LINT_PATHS = ["apps/backend", "tools"]
+WEB = ROOT / "apps" / "frontend"
+COMPOSE = ["docker", "compose", "-f", "infra/docker-compose.yml"]
 
 
 def _py() -> str:
@@ -52,7 +55,7 @@ def setup() -> None:
         print(f"Tạo môi trường ảo {VENV}")
         venv.create(VENV, with_pip=True)
     _run(_py(), "-m", "pip", "install", "--upgrade", "pip")
-    _run(_py(), "-m", "pip", "install", "-e", "backend[dev]")
+    _run(_py(), "-m", "pip", "install", "-e", "apps/backend[dev]")
     _run(_py(), "-m", "pre_commit", "install")
     _npm("install", "--no-audit", "--no-fund")
     print("Xong. torch + torch_geometric cài riêng theo model_card.json (xem README).")
@@ -72,7 +75,7 @@ def fmt() -> None:
 
 
 def test() -> None:
-    _run(_py(), "-m", "pytest", "-q", cwd=ROOT / "backend")
+    _run(_py(), "-m", "pytest", "-q", cwd=BACKEND)
 
 
 def dev() -> None:
@@ -84,7 +87,7 @@ def dev() -> None:
         "--reload",
         "--port",
         "8000",
-        cwd=ROOT / "backend",
+        cwd=BACKEND,
     )
 
 
@@ -93,11 +96,19 @@ def web() -> None:
 
 
 def devdata() -> None:
-    _run(_py(), str(ROOT / "scripts" / "make_dev_artifacts.py"), *sys.argv[2:])
+    _run(_py(), str(ROOT / "tools" / "make_dev_artifacts.py"), *sys.argv[2:])
 
 
 def check() -> None:
-    _run(_py(), str(ROOT / "scripts" / "check_artifacts.py"), *sys.argv[2:])
+    _run(_py(), str(ROOT / "tools" / "check_artifacts.py"), *sys.argv[2:])
+
+
+def db() -> None:
+    """Postgres của Sandbox. Windows không có docker: chạy docker trong WSL."""
+    args = [*COMPOSE, "up", "-d", "db", *sys.argv[2:]]
+    if os.name == "nt" and shutil.which("docker") is None:
+        args = ["wsl", *args]
+    _run(*args)
 
 
 COMMANDS = {
@@ -109,6 +120,7 @@ COMMANDS = {
     "check": check,
     "web": web,
     "devdata": devdata,
+    "db": db,
 }
 
 if __name__ == "__main__":

@@ -25,10 +25,10 @@ luyện trong notebook, trên đồ thị test của UPFD, và trực quan hóa 
 | --- | --- | --- | --- |
 | Thực nghiệm | `notebooks/` (chạy trên Colab) | Huấn luyện, E0–E6, xuất `export/` | Chạy trong backend; là nơi agent sửa số liệu |
 | Artifacts | `artifacts/` (copy tay từ Drive, không commit) | Model, đồ thị demo, mẫu JSON, bảng, hình | Bị sửa bởi mã trong repo |
-| Nạp | `backend/app/core/registry.py` | Nạp artifacts **một lần** trong `lifespan` | Đọc file trong từng request |
-| Dịch vụ | `backend/app/services/` | Cắt thời gian, suy luận, đọc bảng kết quả | Huấn luyện; tự tính lại số liệu thực nghiệm |
-| API | `backend/app/api/` | REST `/api/*` theo docs/development.md §4 | Nhận URL/văn bản tin tức mới; endpoint huấn luyện |
-| Giao diện | `frontend/` | Explorer, GraphDetail, Results, DataReliability, About | Gọi gì khác ngoài `/api/*`; hard-code số liệu |
+| Nạp | `apps/backend/app/core/registry.py` | Nạp artifacts **một lần** trong `lifespan` | Đọc file trong từng request |
+| Dịch vụ | `apps/backend/app/services/` | Cắt thời gian, suy luận, đọc bảng kết quả | Huấn luyện; tự tính lại số liệu thực nghiệm |
+| API | `apps/backend/app/api/` | REST `/api/*` theo docs/development.md §4 | Nhận URL/văn bản tin tức mới; endpoint huấn luyện |
+| Giao diện | `apps/frontend/` | Explorer, GraphDetail, Results, DataReliability, About | Gọi gì khác ngoài `/api/*`; hard-code số liệu |
 
 Chiều phụ thuộc chỉ đi một hướng:
 
@@ -50,7 +50,7 @@ trực tiếp.
    thay đổi phải giữ `tests/test_parity.py` xanh (sai số ≤ 1e-4 so với
    `golden_predictions.json`).
 4. **Phiên bản khớp model card.** `torch` và `torch_geometric` của backend khớp
-   `model_card.json`; `scripts/check_artifacts.py` phải qua trước khi chạy backend. CPU là đủ.
+   `model_card.json`; `tools/check_artifacts.py` phải qua trước khi chạy backend. CPU là đủ.
 5. **Nạp một lần.** Artifacts nạp trong `lifespan`; health check báo đúng tình trạng (thiếu
    file thì báo thiếu, không giả "ok").
 6. **Nhãn lấy từ `label_map`** trong `model_card.json`. Không giả định chỉ số 0/1 nghĩa là
@@ -59,7 +59,7 @@ trực tiếp.
    trong backend, không trình bày hệ thống như công cụ kiểm chứng tin thật. Xem
    `DATA_BOUNDARY.md` mục 1 và 2.
 8. **Chuỗi giao diện nằm trong i18n** (`vi.json`, `en.json`), tiếng Việt mặc định. Diễn giải
-   kết quả do nhóm viết trong `frontend/src/content/results.md`; agent chỉ để placeholder.
+   kết quả do nhóm viết trong `apps/frontend/src/content/results.md`; agent chỉ để placeholder.
 9. **Footer mọi trang có câu miễn trừ**: *"Hệ thống minh họa cho đồ án học thuật, chỉ chạy
    trên dữ liệu UPFD đã công bố. Kết quả không phải là kết luận kiểm chứng thông tin."*
 10. **Không phụ thuộc CDN ngoài khi build** (font, icon, thư viện tự host qua npm).
@@ -69,7 +69,7 @@ trực tiếp.
 13. **Tài khoản thử phải có trong `docs/accounts.md`.** Thêm/đổi tài khoản, vai trò, mật khẩu
     mặc định hay quyền của endpoint thì cập nhật file đó, `.env.example` và
     `docker-compose.yml` cùng PR. Không thêm bảng người dùng hay lưu mật khẩu vào file.
-14. **Dữ liệu giả chỉ để làm giao diện.** `scripts/make_dev_artifacts.py` đánh dấu
+14. **Dữ liệu giả chỉ để làm giao diện.** `tools/make_dev_artifacts.py` đánh dấu
     `"synthetic": true`; không dùng ảnh chụp hay số liệu từ đó trong báo cáo.
 15. **Luôn cập nhật `BACKLOG.md` và docs/development.md §9 khi xong một việc**, trong cùng commit/PR:
     đổi trạng thái task; việc phát sinh thì thêm dòng mới với mã kế tiếp (`O-3`…) trước khi
@@ -79,13 +79,13 @@ trực tiếp.
 
 | Sửa | Cập nhật cùng PR |
 | --- | --- |
-| Thêm/đổi endpoint | `backend/app/schemas/`, test trong `backend/tests/`, bảng API trong docs/development.md §4, `docs/api.md`, bảng quyền trong `docs/accounts.md` |
+| Thêm/đổi endpoint | `apps/backend/app/schemas/`, test trong `apps/backend/tests/`, bảng API trong docs/development.md §4, `docs/api.md`, bảng quyền trong `docs/accounts.md` |
 | Tài khoản, vai trò, đăng nhập | `docs/accounts.md`, `.env.example`, `docker-compose.yml`, `tests/test_auth.py` |
-| Định dạng `samples/*.json` | `services/samples.py`, `docs/api.md`, `scripts/make_dev_artifacts.py` |
+| Định dạng `samples/*.json` | `services/samples.py`, `docs/api.md`, `tools/make_dev_artifacts.py` |
 | `services/graph_ops.py`, `services/inference.py` | `tests/test_parity.py` phải xanh; ghi rõ ô notebook tương ứng trong docstring |
-| Cấu trúc `artifacts/` mong đợi | `scripts/check_artifacts.py`, docs/development.md §2, `DATA_BOUNDARY.md` mục 3 |
-| Biến môi trường mới | `.env.example`, `backend/app/core/config.py`, `docker-compose.yml` (khi có) |
-| Phiên bản torch / pyg | Chỉ theo `model_card.json` mới; cập nhật `backend/pyproject.toml` |
+| Cấu trúc `artifacts/` mong đợi | `tools/check_artifacts.py`, docs/development.md §2, `DATA_BOUNDARY.md` mục 3 |
+| Biến môi trường mới | `.env.example`, `apps/backend/app/core/config.py`, `docker-compose.yml` (khi có) |
+| Phiên bản torch / pyg | Chỉ theo `model_card.json` mới; cập nhật `apps/backend/pyproject.toml` |
 | Trang/route giao diện | `DATA_BOUNDARY.md` mục 5, `vi.json` + `en.json` |
 | Thêm thành phần kiến trúc | `docs/architecture.md` |
 | Xong / dở một task | `BACKLOG.md`, docs/development.md §9 |
@@ -93,14 +93,14 @@ trực tiếp.
 ## Kiểm tra trước khi xong
 
 ```bash
-python scripts/run.py lint     # ruff + black --check (Windows không cần make)
-python scripts/run.py test     # pytest backend
-python scripts/run.py check    # scripts/check_artifacts.py (cần artifacts/)
-python scripts/run.py web      # eslint đã nằm trong lint; đây là typecheck + build frontend
+python tools/run.py lint     # ruff + black --check (Windows không cần make)
+python tools/run.py test     # pytest backend
+python tools/run.py check    # tools/check_artifacts.py (cần artifacts/)
+python tools/run.py web      # eslint đã nằm trong lint; đây là typecheck + build frontend
 # trên Linux/WSL/CI: make lint | make test | make check
 ```
 
-- Test không cần artifacts thật: dùng fixture tạm trong `backend/tests/`. Riêng
+- Test không cần artifacts thật: dùng fixture tạm trong `apps/backend/tests/`. Riêng
   `test_parity.py` cần artifacts và tự `skip` khi thiếu, có ghi lý do.
 - Không đánh dấu task là xong khi test đỏ hoặc frontend chưa build được.
 
@@ -111,7 +111,7 @@ python scripts/run.py web      # eslint đã nằm trong lint; đây là typeche
   `CONTRIBUTING.md`.
 - Tài liệu, comment, thông báo lỗi cho người dùng, commit: **tiếng Việt có dấu**. Tên biến,
   hàm, khoá cấu hình, tên endpoint: tiếng Anh.
-- Máy phát triển chạy Windows: dùng `python scripts/run.py …` thay cho `make`.
+- Máy phát triển chạy Windows: dùng `python tools/run.py …` thay cho `make`.
 - Skill giao diện (`.claude/skills/impeccable`, `.claude/skills/ui-ux-pro-max`,
   `.claude/skills/design-taste-frontend`) là mã bên thứ ba, chỉ dùng khi làm frontend;
   `design-taste-frontend` viết cho landing page, nên chỉ lấy phần hợp với app (một hệ nút/thẻ,

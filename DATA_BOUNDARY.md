@@ -23,8 +23,8 @@ Không có mũi tên nào đi ngược từ backend hay frontend về `artifacts
 | Artifacts | `artifacts/` (không commit) | Người copy tay từ Drive | Không: bản sao của export | Có: copy lại |
 | Bộ nhớ backend | `app.state.registry` | `core/registry.py` lúc khởi động | Không: dẫn xuất | Có: khởi động lại |
 | Giao diện | trình duyệt | — | Không | — |
-| Diễn giải kết quả | `frontend/src/content/results.md` | Nhóm (người), qua PR | Có: lời của nhóm | — |
-| Mô phỏng (Sandbox) | `artifacts/sim/*.csv` → Postgres (`DATABASE_URL`) | Bộ sinh `scripts/sim/`; backend ghi khi `POST /api/sim/run`, `/reset` | Không: dữ liệu hư cấu, chỉ để minh họa | Có: xoá volume `simdb` hoặc `/api/sim/reset` |
+| Diễn giải kết quả | `apps/frontend/src/content/results.md` | Nhóm (người), qua PR | Có: lời của nhóm | — |
+| Mô phỏng (Sandbox) | `artifacts/sim/*.csv` → Postgres (`DATABASE_URL`) | Bộ sinh `tools/sim/`; backend ghi khi `POST /api/sim/run`, `/reset` | Không: dữ liệu hư cấu, chỉ để minh họa | Có: xoá volume `simdb` hoặc `/api/sim/reset` |
 
 Quy tắc rút ra:
 
@@ -52,7 +52,7 @@ tweet không còn crawl được.
 
 ## 3. Artifacts mong đợi
 
-Kiểm tra bằng `python scripts/check_artifacts.py`. Thiếu file bắt buộc là lỗi, không phải cảnh
+Kiểm tra bằng `python tools/check_artifacts.py`. Thiếu file bắt buộc là lỗi, không phải cảnh
 báo.
 
 | Đường dẫn | Bắt buộc | Dùng ở |
@@ -100,9 +100,9 @@ feature, cutoff_h}`; `gid` ngoài tập demo trả `404`.
 | `/about` | About | phương pháp, nhóm, miễn trừ (chuỗi i18n) |
 | `/admin` | Hệ thống (chỉ `admin`) | `/api/admin/status` |
 
-Đổi route thì cập nhật bảng này và `frontend/src/App.tsx`.
+Đổi route thì cập nhật bảng này và `apps/frontend/src/App.tsx`.
 
-Dữ liệu giả (`scripts/make_dev_artifacts.py`, đánh dấu `"synthetic": true`) chỉ để làm giao
+Dữ liệu giả (`tools/make_dev_artifacts.py`, đánh dấu `"synthetic": true`) chỉ để làm giao
 diện. Khi đang nạp dữ liệu giả, mọi trang hiện cảnh báo; không chụp màn hình hay lấy số từ đó
 cho báo cáo.
 
@@ -130,7 +130,7 @@ cho báo cáo.
 
 ## 8. Tiêu chí nghiệm thu ranh giới
 
-1. `scripts/check_artifacts.py` báo lỗi rõ khi thiếu file hoặc lệch phiên bản.
+1. `tools/check_artifacts.py` báo lỗi rõ khi thiếu file hoặc lệch phiên bản.
 2. Không file mã nào ghi vào `artifacts/`.
 3. Không con số thực nghiệm nào xuất hiện trong mã nguồn hay chuỗi i18n.
 4. Footer mọi trang có câu miễn trừ.

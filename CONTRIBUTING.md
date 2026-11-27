@@ -29,7 +29,7 @@
 ## Chạy kiểm tra cục bộ
 
 ```bash
-python scripts/run.py setup    # lần đầu: tạo .venv, cài backend + công cụ dev, pre-commit
-python scripts/run.py lint
-python scripts/run.py test
+python tools/run.py setup    # lần đầu: tạo .venv, cài backend + công cụ dev, pre-commit
+python tools/run.py lint
+python tools/run.py test
 ```

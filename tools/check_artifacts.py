@@ -2,10 +2,10 @@
 
 Xem docs/development.md §2 và DATA_BOUNDARY.md mục 3.
 
-    python scripts/check_artifacts.py                     # đọc ARTIFACTS_DIR hoặc ./artifacts
-    python scripts/check_artifacts.py --artifacts-dir D:/export
-    python scripts/check_artifacts.py --skip-versions     # chưa cài torch, chỉ kiểm tra file
-    python scripts/check_artifacts.py --skip-models       # model đang huấn luyện: chỉ dữ liệu demo
+    python tools/check_artifacts.py                     # đọc ARTIFACTS_DIR hoặc ./artifacts
+    python tools/check_artifacts.py --artifacts-dir D:/export
+    python tools/check_artifacts.py --skip-versions     # chưa cài torch, chỉ kiểm tra file
+    python tools/check_artifacts.py --skip-models       # model đang huấn luyện: chỉ dữ liệu demo
 
 Mã thoát: 0 khi không có lỗi (có thể có cảnh báo), 1 khi có lỗi.
 Chỉ dùng thư viện chuẩn: chạy được trước khi cài torch / torch_geometric.
@@ -190,9 +190,7 @@ def check(
 ) -> Report:
     report = Report()
     if not root.is_dir():
-        report.errors.append(
-            f"Không thấy thư mục artifacts: {root}. Xem scripts/fetch_artifacts.md."
-        )
+        report.errors.append(f"Không thấy thư mục artifacts: {root}. Xem tools/fetch_artifacts.md.")
         return report
     if (root / "export").is_dir() and not (root / "models").is_dir():
         report.errors.append(

@@ -28,9 +28,9 @@ Hệ thống **không làm**:
 propagraph/
 ├── README.md                     ← giới thiệu cho người đọc ngoài
 ├── AGENTS.md                     ← tóm tắt quy tắc cho coding agent (tạo ở P0)
-├── Makefile                      ← make setup | dev | test | lint | docker
-├── docker-compose.yml
+├── Makefile                      ← make setup | dev | test | lint | db | docker
 ├── .env.example
+├── infra/docker-compose.yml      ← db (Postgres Sandbox), backend, frontend
 ├── notebooks/
 │   └── DACN2_v2.ipynb            ← KHÔNG commit (gitignore), chỉ giữ trên máy; nguồn sự thật của mọi số liệu; chạy trên Colab
 ├── artifacts/                    ← KHÔNG commit (gitignore); copy từ Drive: VKU-Study/DACN2/v2/export/
@@ -43,8 +43,9 @@ propagraph/
 │   ├── samples/<dataset>.json    ← cùng 200 đồ thị ở dạng JSON nhẹ cho frontend
 │   ├── tables/*.csv              ← E0–E6, độ tin cậy dữ liệu, graph_meta.csv
 │   ├── figs/*.png
+│   ├── sim/*.csv                 ← dữ liệu mô phỏng Hải Lam (tools/sim/), seed Postgres
 │   └── results.csv
-├── backend/
+├── apps/backend/
 │   ├── pyproject.toml            ← hoặc requirements.txt; PIN torch + torch_geometric theo model_card.json
 │   ├── Dockerfile
 │   ├── app/
@@ -65,7 +66,7 @@ propagraph/
 │       ├── test_parity.py        ← so với golden_predictions.json, sai số ≤ 1e-4
 │       ├── test_graph_ops.py
 │       └── test_api.py
-├── frontend/
+├── apps/frontend/
 │   ├── package.json              ← Vite + React + TypeScript
 │   ├── src/
 │   │   ├── api/client.ts         ← gọi backend, kiểu dữ liệu sinh từ OpenAPI
@@ -83,7 +84,7 @@ propagraph/
 │   │   │   └── ResultTable.tsx
 │   │   └── styles/
 │   └── Dockerfile
-├── scripts/
+├── tools/
 │   ├── fetch_artifacts.md        ← hướng dẫn tải export/ từ Drive về artifacts/
 │   └── check_artifacts.py        ← kiểm tra đủ file, đúng phiên bản trước khi chạy backend
 └── docs/
@@ -148,7 +149,7 @@ Quy tắc suy luận (phải khớp notebook, xem `notebooks/DACN2_v2.ipynb` §3
 
 **Explorer**: bảng có lọc theo nhãn và kích thước, tìm theo tiêu đề, mỗi dòng có mini-sparkline kích thước cây.
 
-**Results**: bảng E0 (4 GNN × 4 đặc trưng + baseline), E1 (ablation cạnh), E2 (nút gốc), E3 (phát hiện sớm), E4 (GNN+), E5 (k-fold), kiểm định bootstrap E6. Mỗi bảng có 1–2 câu diễn giải **do nhóm viết** trong `frontend/src/content/results.md`. Agent chỉ để placeholder, không tự viết diễn giải.
+**Results**: bảng E0 (4 GNN × 4 đặc trưng + baseline), E1 (ablation cạnh), E2 (nút gốc), E3 (phát hiện sớm), E4 (GNN+), E5 (k-fold), kiểm định bootstrap E6. Mỗi bảng có 1–2 câu diễn giải **do nhóm viết** trong `apps/frontend/src/content/results.md`. Agent chỉ để placeholder, không tự viết diễn giải.
 
 **DataReliability**: các phát hiện ở notebook §1 (quy ước nhãn, chỉ số node ≠ thời gian, nhiễu thời gian ở PolitiFact, id GossipCop, tiêu đề trùng, nút gốc trùng user).
 
@@ -163,7 +164,7 @@ Thứ tự bắt buộc: P0 → P1 → P2 trước khi làm frontend. Mỗi task
 | Pha | Task | Tiêu chí hoàn thành | Hạn |
 |---|---|---|---|
 | **P0** | Khung repo, `.gitignore` (bỏ `artifacts/`, `.env`), `AGENTS.md`, Makefile, pre-commit (ruff, black, eslint, prettier) | `make lint` chạy sạch | 13/11 |
-| **P0** | `scripts/check_artifacts.py`: kiểm tra đủ file theo §2, so phiên bản torch/pyg với `model_card.json` | Báo lỗi rõ ràng khi thiếu file | 13/11 |
+| **P0** | `tools/check_artifacts.py`: kiểm tra đủ file theo §2, so phiên bản torch/pyg với `model_card.json` | Báo lỗi rõ ràng khi thiếu file | 13/11 |
 | **P1** | `core/registry.py` + `services/graph_ops.py` + `services/inference.py` | `pytest tests/test_parity.py`: mọi case trong `golden_predictions.json` sai số ≤ 1e-4 | 14/11 |
 | **P1** | Router `health`, `models`, `graphs`, `predict`, `timeline` + schemas | `pytest tests/test_api.py`; `/docs` hiển thị đủ endpoint | 15/11 |
 | **P2** | Router `results` (CSV → JSON, PNG) + cache | trả đúng số dòng của từng CSV | 15/11 |
@@ -215,7 +216,7 @@ Song song (nhóm làm, không giao cho agent): chạy notebook trên Colab, vi�
 | P3 Trực quan hóa cây + phát hiện sớm | ⏳ đã chạy với dữ liệu thật (cây, thanh thời gian, gauge, đường xác suất); còn đo thời gian vẽ trong trình duyệt |
 | P4 Các trang còn lại + Docker | ⏳ Explorer, Results, DataReliability, About, Hệ thống, đăng nhập xong; Docker chưa chạy thử với torch |
 | P5 Nghiệm thu, video, v1.0.0 | ⬜ |
-| Sandbox (plan.md) | ⏳ S-1 backend + Postgres xong; S-2 thư mục, S-3 Blog, S-4 Admin đang làm; S-5 (E9), S-6 sau 30/11 |
+| Sandbox (plan.md) | ⏳ S-1 backend + Postgres, S-2 thư mục xong; S-3 Blog, S-4 Admin đang làm; S-5 (E9), S-6 sau 30/11 |
 
 Cập nhật 28/11/2026. Chi tiết từng task: [`BACKLOG.md`](../BACKLOG.md).
 
@@ -225,18 +226,18 @@ Cập nhật 28/11/2026. Chi tiết từng task: [`BACKLOG.md`](../BACKLOG.md).
 
 ```bash
 # 0. lần đầu: .venv + thư viện backend, npm install, pre-commit
-python scripts/run.py setup
+python tools/run.py setup
 # 1. dữ liệu: tải export/ từ Drive (VKU-Study/DACN2/v2/export) về ./artifacts
-python scripts/check_artifacts.py --skip-models   # bỏ --skip-models khi đã có model
+python tools/check_artifacts.py --skip-models   # bỏ --skip-models khi đã có model
 #    chưa có export: sinh dữ liệu GIẢ để làm giao diện, rồi đặt ARTIFACTS_DIR=.cache/dev-artifacts trong .env
-python scripts/run.py devdata
+python tools/run.py devdata
 # 1b. database Sandbox (Windows: chạy trong WSL), backend tự seed artifacts/sim/*.csv
-wsl docker compose up -d db
+python tools/run.py db
 # 2a. chạy dev: hai terminal
-python scripts/run.py dev         # backend :8000 (/docs)
-cd frontend && npm run dev        # frontend :5173
+python tools/run.py dev         # backend :8000 (/docs)
+cd apps/frontend && npm run dev        # frontend :5173
 # 2b. hoặc Docker
-docker compose up --build         # frontend :8080
+docker compose -f infra/docker-compose.yml up --build   # frontend :8080
 ```
 
 Đăng nhập bằng tài khoản thử trong [`accounts.md`](accounts.md)

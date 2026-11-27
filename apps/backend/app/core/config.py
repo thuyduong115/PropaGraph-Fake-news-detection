@@ -9,12 +9,12 @@ from typing import Annotated
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
-# backend/app/core/config.py → gốc repo
-REPO_ROOT = Path(__file__).resolve().parents[3]
+# apps/backend/app/core/config.py → gốc repo
+REPO_ROOT = Path(__file__).resolve().parents[4]
 
 
 class Settings(BaseSettings):
-    # .env ở gốc repo khi chạy từ backend/, hoặc .env cạnh nơi chạy
+    # .env ở gốc repo khi chạy từ apps/backend/, hoặc .env cạnh nơi chạy
     model_config = SettingsConfigDict(env_file=("../.env", ".env"), extra="ignore")
 
     artifacts_dir: Path = Path("artifacts")

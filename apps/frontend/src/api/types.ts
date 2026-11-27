@@ -1,4 +1,4 @@
-// Kiểu dữ liệu khớp backend/app/schemas. Khi API ổn định: `npm run gen:api` sinh schema.d.ts.
+// Kiểu dữ liệu khớp apps/backend/app/schemas. Khi API ổn định: `npm run gen:api` sinh schema.d.ts.
 
 export type Feature = "profile" | "bert";
 export type DatasetName = "politifact" | "gossipcop";

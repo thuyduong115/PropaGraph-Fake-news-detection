@@ -1,6 +1,6 @@
 """Sinh artifacts GIẢ để phát triển giao diện khi chưa có bản export thật.
 
-    python scripts/make_dev_artifacts.py            # ghi vào .cache/dev-artifacts
+    python tools/make_dev_artifacts.py            # ghi vào .cache/dev-artifacts
     # rồi đặt ARTIFACTS_DIR=.cache/dev-artifacts trong .env
 
 Mọi file đều đánh dấu giả: samples có `"synthetic": true` (giao diện hiện cảnh báo), bảng có

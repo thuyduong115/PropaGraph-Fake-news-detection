@@ -13,8 +13,8 @@ slide tiếng Anh. Phần huấn luyện model do nhóm chạy trên Colab, khô
 
 | ID | Task | Tiêu chí hoàn thành | Hạn | Trạng thái |
 |---|---|---|---|---|
-| P0-1 | Khung repo, `.gitignore`, `AGENTS.md`, `DATA_BOUNDARY.md`, Makefile + `scripts/run.py`, pre-commit (ruff, black, eslint, prettier), CI | `make lint` / `python scripts/run.py lint` sạch | 13/11 | Done |
-| P0-2 | `scripts/check_artifacts.py`: đủ file theo §2, so phiên bản torch/pyg với `model_card.json`; `--skip-models` khi model đang huấn luyện | Báo lỗi rõ khi thiếu file; test với artifacts giả | 13/11 | Done |
+| P0-1 | Khung repo, `.gitignore`, `AGENTS.md`, `DATA_BOUNDARY.md`, Makefile + `tools/run.py`, pre-commit (ruff, black, eslint, prettier), CI | `make lint` / `python tools/run.py lint` sạch | 13/11 | Done |
+| P0-2 | `tools/check_artifacts.py`: đủ file theo §2, so phiên bản torch/pyg với `model_card.json`; `--skip-models` khi model đang huấn luyện | Báo lỗi rõ khi thiếu file; test với artifacts giả | 13/11 | Done |
 | P1-1 | `core/registry.py` + `services/graph_ops.py` + `services/inference.py`: nạp model card (danh sách 4 model), model `.pt`, đồ thị `.pt` một lần; `graph_ops` port 1:1 notebook §3; `test_parity.py` so 240 ca golden | `pytest tests/test_parity.py` sai số ≤ 1e-4 | 14/11 | Done |
 | P1-2 | Router `health`, `models`, `graphs`, `predict`, `timeline` + schemas. `timeline` trả số node và `prob_fake` mọi mốc (một lần forward); `predict` trả 503 khi chưa nạp model | `pytest tests/test_api.py`; `/docs` đủ endpoint | 15/11 | Done |
 | P2-1 | Router `results` (CSV → JSON, PNG), nạp một lần khi khởi động, nhóm bảng theo tên | Trả đúng số dòng từng CSV (`tests/test_results.py`) | 15/11 | Done |
@@ -33,7 +33,7 @@ Kế hoạch ở [`plan.md`](plan.md). MVP hạn 29/11; phần mở rộng làm 
 | ID | Task | Tiêu chí hoàn thành | Hạn | Trạng thái |
 |---|---|---|---|---|
 | S-1 | Backend Sandbox: Postgres (`docker compose` service `db`), seed `artifacts/sim/*.csv` khi bảng trống, đồng hồ phát lại, ánh xạ phân vị hồ sơ, chấm điểm bằng model profile, router `/api/sim/*` (blog, tổng quan, cây, timeline, điểm, simulator, reset) | `pytest tests/test_sim.py`; chạy với Postgres thật và 60 tin mẫu | 28/11 | Done |
-| S-2 | Sắp lại thư mục theo kiểu monorepo: `apps/backend`, `apps/frontend`, `infra/`, `tools/` | lint, test, build, `check` vẫn chạy; docs trỏ đúng đường dẫn | 28/11 | To Do |
+| S-2 | Sắp lại thư mục theo kiểu monorepo: `apps/backend`, `apps/frontend`, `infra/docker-compose.yml`, `tools/` (trước là `scripts/`); thêm `python tools/run.py db` | lint, test, build, `check` vẫn chạy; docs trỏ đúng đường dẫn | 28/11 | Done |
 | S-3 | Frontend Blog: bảng tin song ngữ, chi tiết tin, cảnh báo đính chính, nhãn "MÔ PHỎNG" | `npm run build`; nội dung lấy từ `/api/sim/*` | 29/11 | To Do |
 | S-4 | Frontend Admin Sandbox: tổng quan xếp theo điểm, cây màu theo loại tài khoản + thanh trượt Δ giờ + mốc đính chính, so sánh vi/en, simulator | `npm run build`; kéo slider không gọi API lặp lại | 29/11 | To Do |
 | S-5 | `POST /api/sim/score/title`: chấm tiêu đề bằng model E9 (multilingual-e5-base + profile) | Cần notebook xuất checkpoint E9 vào `export/` và cách ghép đặc trưng tiêu đề | sau 30/11 | To Do |
@@ -47,9 +47,9 @@ Kế hoạch ở [`plan.md`](plan.md). MVP hạn 29/11; phần mở rộng làm 
 | O-2 | Thêm hook eslint + prettier vào `.pre-commit-config.yaml` và job frontend vào CI | Done |
 | O-3 | Chốt các câu hỏi trong `docs/open_questions.md` | To Do |
 | O-4 | Đăng nhập hai vai trò `admin` / `user`, tài khoản thử ghi ở `docs/accounts.md`; `AUTH_REQUIRED=0` để tắt | Done |
-| O-5 | `scripts/make_dev_artifacts.py`: artifacts GIẢ để làm giao diện khi chưa có export; giao diện hiện cảnh báo dữ liệu giả | Done |
+| O-5 | `tools/make_dev_artifacts.py`: artifacts GIẢ để làm giao diện khi chưa có export; giao diện hiện cảnh báo dữ liệu giả | Done |
 | O-6 | Notebook §10 xuất `samples/<dataset>.json` theo định dạng ở `docs/api.md` | Done |
-| O-7 | Nhóm viết diễn giải trong `frontend/src/content/results.md` và `data_reliability.md` | To Do |
+| O-7 | Nhóm viết diễn giải trong `apps/frontend/src/content/results.md` và `data_reliability.md` | To Do |
 | O-8 | CI GitHub Actions báo `startup_failure` (cả repo cũ): kiểm tra Billing/Actions của tài khoản | To Do |
 | O-9 | `model_card.json` thật là danh sách (mỗi model một mục): `check_artifacts.py` và registry nhận dạng này; ghim `torch==2.14.1`, `torch_geometric==2.8.1` (bản CPU) trong `backend[ml]` | Done |
 | O-11 | Skill giao diện và văn bản trên máy: `design-taste-frontend` (Taste Skill) và `humanizer` trong `.claude/skills/` (không commit) | Done |
@@ -66,4 +66,5 @@ Kế hoạch ở [`plan.md`](plan.md). MVP hạn 29/11; phần mở rộng làm 
 - [ ] P3-2, P3-3 kiểm tra giao diện (cây, gauge, đường xác suất) với dữ liệu thật
 - [ ] P4-2 chạy thử Docker với torch CPU
 - [x] S-1 backend Sandbox trên Postgres
-- [ ] S-2 cấu trúc thư mục, S-3 Blog, S-4 Admin Sandbox
+- [x] S-2 cấu trúc thư mục `apps/`, `infra/`, `tools/`
+- [ ] S-3 Blog, S-4 Admin Sandbox

@@ -28,7 +28,7 @@ notebooks/*.ipynb
 
 # Node / frontend
 node_modules/
-frontend/dist/
+apps/frontend/dist/
 *.tsbuildinfo
 
 # Cache, file tạm

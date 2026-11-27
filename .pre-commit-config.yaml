@@ -1,7 +1,7 @@
-# Cài: python scripts/run.py setup  (hoặc pre-commit install)
-# Hook frontend gọi npm trong frontend/: cần chạy `npm install` trước (run.py setup đã làm).
-# scripts/sim/: bộ sinh dữ liệu mô phỏng của nhóm, giữ nguyên văn
-exclude: ^(\.claude/|notebooks/|artifacts/|scripts/sim/)
+# Cài: python tools/run.py setup  (hoặc pre-commit install)
+# Hook frontend gọi npm trong apps/frontend/: cần chạy `npm install` trước (run.py setup đã làm).
+# tools/sim/: bộ sinh dữ liệu mô phỏng của nhóm, giữ nguyên văn
+exclude: ^(\.claude/|notebooks/|artifacts/|tools/sim/)
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v5.0.0
@@ -26,13 +26,13 @@ repos:
     hooks:
       - id: eslint
         name: eslint (frontend)
-        entry: npm --prefix frontend run lint
+        entry: npm --prefix apps/frontend run lint
         language: system
-        files: ^frontend/.*\.(ts|tsx|js)$
+        files: ^apps/frontend/.*\.(ts|tsx|js)$
         pass_filenames: false
       - id: prettier
         name: prettier (frontend)
-        entry: npm --prefix frontend run format:check
+        entry: npm --prefix apps/frontend run format:check
         language: system
-        files: ^frontend/
+        files: ^apps/frontend/
         pass_filenames: false
