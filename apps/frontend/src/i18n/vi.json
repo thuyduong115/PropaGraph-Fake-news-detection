@@ -1,5 +1,7 @@
 {
-  "app": { "name": "PropaGraph" },
+  "app": {
+    "name": "PropaGraph"
+  },
   "nav": {
     "label": "Điều hướng chính",
     "skip": "Bỏ qua tới nội dung",
@@ -7,7 +9,9 @@
     "results": "Kết quả",
     "dataReliability": "Độ tin cậy dữ liệu",
     "about": "Giới thiệu",
-    "admin": "Hệ thống"
+    "admin": "Hệ thống",
+    "blog": "Blog mô phỏng",
+    "sandbox": "Sandbox"
   },
   "tools": {
     "language": "EN",
@@ -16,7 +20,10 @@
     "lightMode": "Chuyển sang giao diện sáng",
     "logout": "Đăng xuất"
   },
-  "roles": { "admin": "quản trị", "user": "người dùng" },
+  "roles": {
+    "admin": "quản trị",
+    "user": "người dùng"
+  },
   "banner": {
     "synthetic": "Đang dùng dữ liệu giả để phát triển giao diện. Không dùng số liệu hay ảnh chụp màn hình này trong báo cáo."
   },
@@ -39,9 +46,19 @@
     "days": "{{value}} ngày",
     "all": "Toàn bộ"
   },
-  "labels": { "fake": "Giả", "real": "Thật", "unknown": "Không rõ" },
-  "datasets": { "politifact": "PolitiFact", "gossipcop": "GossipCop" },
-  "features": { "profile": "Hồ sơ người dùng", "bert": "BERT" },
+  "labels": {
+    "fake": "Giả",
+    "real": "Thật",
+    "unknown": "Không rõ"
+  },
+  "datasets": {
+    "politifact": "PolitiFact",
+    "gossipcop": "GossipCop"
+  },
+  "features": {
+    "profile": "Hồ sơ người dùng",
+    "bert": "BERT"
+  },
   "tree": {
     "aria": "Cây lan truyền: đang hiện {{visible}} trên {{total}} node",
     "rootTitle": "Nút gốc: bản tin",
@@ -189,6 +206,43 @@
     "reloaded": "Đã nạp lại artifacts."
   },
   "pages": {
-    "notFound": { "title": "Không tìm thấy trang", "back": "Về danh sách đồ thị" }
+    "notFound": {
+      "title": "Không tìm thấy trang",
+      "back": "Về danh sách đồ thị"
+    }
+  },
+  "sim": {
+    "badge": "MÔ PHỎNG",
+    "banner": "Dữ liệu mô phỏng: thành phố Hải Lam, tài khoản, thương hiệu và tin tức đều do nhóm tự đặt. Điểm rủi ro ở đây chỉ minh họa luồng hoạt động, không phải kết quả đánh giá.",
+    "kinds": {
+      "bot": "Bot",
+      "outlet": "Báo",
+      "influencer": "Influencer",
+      "ordinary": "Người thường",
+      "factchecker": "Kiểm chứng viên",
+      "unknown": "Không rõ"
+    }
+  },
+  "blog": {
+    "title": "Bảng tin Hải Lam",
+    "lead": "Mạng xã hội mô phỏng. Mỗi tin cho biết ai đăng, bao nhiêu người đã chia sẻ lại, và có lời đính chính hay chưa.",
+    "language": "Ngôn ngữ tin",
+    "langVi": "Tiếng Việt",
+    "langEn": "Tiếng Anh",
+    "langAll": "Cả hai",
+    "count_one": "{{count}} tin",
+    "count_other": "{{count}} tin",
+    "empty": "Chưa có tin nào bằng ngôn ngữ này.",
+    "shares_one": "{{value}} lượt chia sẻ",
+    "shares_other": "{{value}} lượt chia sẻ",
+    "reshares_one": "{{value}} người chia sẻ lại",
+    "reshares_other": "{{value}} người chia sẻ lại",
+    "noReshares": "Chưa ai chia sẻ lại tin này.",
+    "resharedFrom": "chia sẻ từ {{who}}, sau {{after}}",
+    "live": "Đang lan",
+    "verified": "Tài khoản đã xác minh",
+    "factchecker": "Kiểm chứng viên",
+    "correction": "{{who}} đã đăng đính chính sau {{after}}: nội dung này bị phản bác.",
+    "back": "Bảng tin"
   }
 }

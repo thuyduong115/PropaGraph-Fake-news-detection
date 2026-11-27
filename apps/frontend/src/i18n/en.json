@@ -1,5 +1,7 @@
 {
-  "app": { "name": "PropaGraph" },
+  "app": {
+    "name": "PropaGraph"
+  },
   "nav": {
     "label": "Main navigation",
     "skip": "Skip to content",
@@ -7,7 +9,9 @@
     "results": "Results",
     "dataReliability": "Data reliability",
     "about": "About",
-    "admin": "System"
+    "admin": "System",
+    "blog": "Simulated blog",
+    "sandbox": "Sandbox"
   },
   "tools": {
     "language": "VI",
@@ -16,7 +20,10 @@
     "lightMode": "Switch to light mode",
     "logout": "Sign out"
   },
-  "roles": { "admin": "admin", "user": "user" },
+  "roles": {
+    "admin": "admin",
+    "user": "user"
+  },
   "banner": {
     "synthetic": "Synthetic development data is loaded. Do not use these numbers or screenshots in the report."
   },
@@ -39,9 +46,19 @@
     "days": "{{value}} days",
     "all": "Full tree"
   },
-  "labels": { "fake": "Fake", "real": "Real", "unknown": "Unknown" },
-  "datasets": { "politifact": "PolitiFact", "gossipcop": "GossipCop" },
-  "features": { "profile": "User profile", "bert": "BERT" },
+  "labels": {
+    "fake": "Fake",
+    "real": "Real",
+    "unknown": "Unknown"
+  },
+  "datasets": {
+    "politifact": "PolitiFact",
+    "gossipcop": "GossipCop"
+  },
+  "features": {
+    "profile": "User profile",
+    "bert": "BERT"
+  },
   "tree": {
     "aria": "Propagation tree: showing {{visible}} of {{total}} nodes",
     "rootTitle": "Root node: the news item",
@@ -190,6 +207,43 @@
     "reloaded": "Artifacts reloaded."
   },
   "pages": {
-    "notFound": { "title": "Page not found", "back": "Back to the graph list" }
+    "notFound": {
+      "title": "Page not found",
+      "back": "Back to the graph list"
+    }
+  },
+  "sim": {
+    "badge": "SIMULATED",
+    "banner": "Simulated data: the city of Hai Lam, its accounts, brands and news were all made up by the team. Risk scores here only illustrate how the system works; they are not evaluation results.",
+    "kinds": {
+      "bot": "Bot",
+      "outlet": "News outlet",
+      "influencer": "Influencer",
+      "ordinary": "Ordinary user",
+      "factchecker": "Fact-checker",
+      "unknown": "Unknown"
+    }
+  },
+  "blog": {
+    "title": "Hai Lam feed",
+    "lead": "A simulated social network. Each post shows who published it, how many people reshared it, and whether a correction has been posted.",
+    "language": "Post language",
+    "langVi": "Vietnamese",
+    "langEn": "English",
+    "langAll": "Both",
+    "count_one": "{{count}} post",
+    "count_other": "{{count}} posts",
+    "empty": "No posts in this language yet.",
+    "shares_one": "{{value}} share",
+    "shares_other": "{{value}} shares",
+    "reshares_one": "{{value}} reshare",
+    "reshares_other": "{{value}} reshares",
+    "noReshares": "Nobody has reshared this post yet.",
+    "resharedFrom": "reshared from {{who}}, {{after}} later",
+    "live": "Spreading",
+    "verified": "Verified account",
+    "factchecker": "Fact-checker",
+    "correction": "{{who}} posted a correction {{after}} after publication: this claim has been disputed.",
+    "back": "Feed"
   }
 }

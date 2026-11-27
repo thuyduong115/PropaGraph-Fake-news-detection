@@ -34,7 +34,7 @@ Kế hoạch ở [`plan.md`](plan.md). MVP hạn 29/11; phần mở rộng làm 
 |---|---|---|---|---|
 | S-1 | Backend Sandbox: Postgres (`docker compose` service `db`), seed `artifacts/sim/*.csv` khi bảng trống, đồng hồ phát lại, ánh xạ phân vị hồ sơ, chấm điểm bằng model profile, router `/api/sim/*` (blog, tổng quan, cây, timeline, điểm, simulator, reset) | `pytest tests/test_sim.py`; chạy với Postgres thật và 60 tin mẫu | 28/11 | Done |
 | S-2 | Sắp lại thư mục theo kiểu monorepo: `apps/backend`, `apps/frontend`, `infra/docker-compose.yml`, `tools/` (trước là `scripts/`); thêm `python tools/run.py db` | lint, test, build, `check` vẫn chạy; docs trỏ đúng đường dẫn | 28/11 | Done |
-| S-3 | Frontend Blog: bảng tin song ngữ, chi tiết tin, cảnh báo đính chính, nhãn "MÔ PHỎNG" | `npm run build`; nội dung lấy từ `/api/sim/*` | 29/11 | To Do |
+| S-3 | Frontend Blog: bảng tin song ngữ, chi tiết tin, cảnh báo đính chính, nhãn "MÔ PHỎNG" | `npm run build`; nội dung lấy từ `/api/sim/*` | 29/11 | Done |
 | S-4 | Frontend Admin Sandbox: tổng quan xếp theo điểm, cây màu theo loại tài khoản + thanh trượt Δ giờ + mốc đính chính, so sánh vi/en, simulator | `npm run build`; kéo slider không gọi API lặp lại | 29/11 | To Do |
 | S-5 | `POST /api/sim/score/title`: chấm tiêu đề bằng model E9 (multilingual-e5-base + profile) | Cần notebook xuất checkpoint E9 vào `export/` và cách ghép đặc trưng tiêu đề | sau 30/11 | To Do |
 | S-6 | Mở rộng: người trình diễn bấm chia sẻ (`POST /api/sim/share`), gắn cờ / gỡ tin / khoá bot (`POST /api/sim/moderate`), đo hiệu quả can thiệp | Theo plan.md, mức mở rộng | sau 30/11 | To Do |
@@ -67,4 +67,5 @@ Kế hoạch ở [`plan.md`](plan.md). MVP hạn 29/11; phần mở rộng làm 
 - [ ] P4-2 chạy thử Docker với torch CPU
 - [x] S-1 backend Sandbox trên Postgres
 - [x] S-2 cấu trúc thư mục `apps/`, `infra/`, `tools/`
-- [ ] S-3 Blog, S-4 Admin Sandbox
+- [x] S-3 Blog mô phỏng
+- [ ] S-4 Admin Sandbox

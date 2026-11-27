@@ -73,7 +73,9 @@ apps/frontend/src/
   components/             PropagationTree, TimeSlider, PredictionGauge, EarlyCurve,
                           TimeLegend, Sparkline, ResultTable, Segmented, StateView, Layout
   pages/                  Login, Explorer, GraphDetail, Results, DataReliability, About,
-                          Admin, NotFound
+                          Admin, NotFound; blog/ (Blog, BlogPost)
+  components/sim/         Avatar, SimBadge, CorrectionNote (Sandbox)
+  api/useLive.ts          gọi lại định kỳ khi tin đang lan (không cache)
   lib/                    tree (bố cục radial d3-hierarchy), timeScale, format, markdown
   content/                results.md, data_reliability.md (nhóm viết)
   i18n/                   vi.json (mặc định), en.json

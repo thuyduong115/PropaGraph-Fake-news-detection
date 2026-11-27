@@ -99,8 +99,11 @@ feature, cutoff_h}`; `gid` ngoài tập demo trả `404`.
 | `/data-reliability` | DataReliability | phát hiện ở notebook §1 qua `/api/results/*` |
 | `/about` | About | phương pháp, nhóm, miễn trừ (chuỗi i18n) |
 | `/admin` | Hệ thống (chỉ `admin`) | `/api/admin/status` |
+| `/blog` | Blog mô phỏng: bảng tin vi/en (không hiện nhãn) | `/api/sim/news` |
+| `/blog/:id` | Chi tiết tin mô phỏng, người chia sẻ lại, đính chính | `/api/sim/news/{id}` |
 
-Đổi route thì cập nhật bảng này và `apps/frontend/src/App.tsx`.
+Đổi route thì cập nhật bảng này và `apps/frontend/src/App.tsx`. Mọi route `/blog*` và `/sandbox*` hiện
+banner "MÔ PHỎNG" (`components/Layout.tsx`).
 
 Dữ liệu giả (`tools/make_dev_artifacts.py`, đánh dấu `"synthetic": true`) chỉ để làm giao
 diện. Khi đang nạp dữ liệu giả, mọi trang hiện cảnh báo; không chụp màn hình hay lấy số từ đó

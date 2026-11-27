@@ -1,7 +1,7 @@
 import { Languages, LogOut, Moon, Sun, TriangleAlert } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 
 import type { Health } from "../api/types";
 import { useApi } from "../api/useApi";
@@ -23,6 +23,8 @@ export default function Layout() {
   const { t, i18n } = useTranslation();
   const { me, logout } = useAuth();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const simulated = pathname.startsWith("/blog") || pathname.startsWith("/sandbox");
   const [theme, setTheme] = useState<Theme>(initialTheme);
   const health = useApi<Health>("/health");
 
@@ -47,6 +49,7 @@ export default function Layout() {
   const signedIn = me && me.username !== "anonymous";
   const nav = [
     { to: "/", key: "nav.explorer", end: true },
+    { to: "/blog", key: "nav.blog" },
     { to: "/results", key: "nav.results" },
     { to: "/data-reliability", key: "nav.dataReliability" },
     { to: "/about", key: "nav.about" },
@@ -124,6 +127,12 @@ export default function Layout() {
         <div className="banner" role="note">
           <TriangleAlert size={18} aria-hidden="true" />
           {t("banner.synthetic")}
+        </div>
+      )}
+      {simulated && (
+        <div className="banner banner-sim" role="note">
+          <span className="sim-badge">{t("sim.badge")}</span>
+          {t("sim.banner")}
         </div>
       )}
       <main id="main" className="main">
