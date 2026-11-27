@@ -12,6 +12,9 @@ dependencies = [
   "uvicorn[standard]>=0.30",
   "pydantic>=2.6",
   "pydantic-settings>=2.3",
+  # Database của chế độ Sandbox: Postgres (docker compose service `db`); test dùng SQLite
+  "sqlalchemy>=2.0",
+  "psycopg[binary]>=3.2",
 ]
 
 [project.optional-dependencies]
@@ -22,6 +25,7 @@ dependencies = [
 ml = [
   "torch==2.14.1",
   "torch_geometric==2.8.1",
+  "numpy>=1.26",  # ánh xạ phân vị hồ sơ mô phỏng (services/sim.py)
 ]
 dev = [
   "pytest>=8.2",

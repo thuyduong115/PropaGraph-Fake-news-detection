@@ -26,6 +26,19 @@ slide tiếng Anh. Phần huấn luyện model do nhóm chạy trên Colab, khô
 | P5-1 | Kiểm thử thủ công theo kịch bản demo (§8), sửa lỗi, chụp ảnh màn hình (chỉ với dữ liệu thật) | Checklist §8 đạt | 25/11 | To Do |
 | P5-2 | Video demo 3–5 phút, đóng băng `v1.0.0` | Tag git | 28/11 | To Do |
 
+## Sandbox: mạng xã hội mô phỏng (plan.md, 28/11)
+
+Kế hoạch ở [`plan.md`](plan.md). MVP hạn 29/11; phần mở rộng làm sau 30/11.
+
+| ID | Task | Tiêu chí hoàn thành | Hạn | Trạng thái |
+|---|---|---|---|---|
+| S-1 | Backend Sandbox: Postgres (`docker compose` service `db`), seed `artifacts/sim/*.csv` khi bảng trống, đồng hồ phát lại, ánh xạ phân vị hồ sơ, chấm điểm bằng model profile, router `/api/sim/*` (blog, tổng quan, cây, timeline, điểm, simulator, reset) | `pytest tests/test_sim.py`; chạy với Postgres thật và 60 tin mẫu | 28/11 | Done |
+| S-2 | Sắp lại thư mục theo kiểu monorepo: `apps/backend`, `apps/frontend`, `infra/`, `tools/` | lint, test, build, `check` vẫn chạy; docs trỏ đúng đường dẫn | 28/11 | To Do |
+| S-3 | Frontend Blog: bảng tin song ngữ, chi tiết tin, cảnh báo đính chính, nhãn "MÔ PHỎNG" | `npm run build`; nội dung lấy từ `/api/sim/*` | 29/11 | To Do |
+| S-4 | Frontend Admin Sandbox: tổng quan xếp theo điểm, cây màu theo loại tài khoản + thanh trượt Δ giờ + mốc đính chính, so sánh vi/en, simulator | `npm run build`; kéo slider không gọi API lặp lại | 29/11 | To Do |
+| S-5 | `POST /api/sim/score/title`: chấm tiêu đề bằng model E9 (multilingual-e5-base + profile) | Cần notebook xuất checkpoint E9 vào `export/` và cách ghép đặc trưng tiêu đề | sau 30/11 | To Do |
+| S-6 | Mở rộng: người trình diễn bấm chia sẻ (`POST /api/sim/share`), gắn cờ / gỡ tin / khoá bot (`POST /api/sim/moderate`), đo hiệu quả can thiệp | Theo plan.md, mức mở rộng | sau 30/11 | To Do |
+
 ## Việc phát sinh
 
 | ID | Task | Trạng thái |
@@ -39,6 +52,7 @@ slide tiếng Anh. Phần huấn luyện model do nhóm chạy trên Colab, khô
 | O-7 | Nhóm viết diễn giải trong `frontend/src/content/results.md` và `data_reliability.md` | To Do |
 | O-8 | CI GitHub Actions báo `startup_failure` (cả repo cũ): kiểm tra Billing/Actions của tài khoản | To Do |
 | O-9 | `model_card.json` thật là danh sách (mỗi model một mục): `check_artifacts.py` và registry nhận dạng này; ghim `torch==2.14.1`, `torch_geometric==2.8.1` (bản CPU) trong `backend[ml]` | Done |
+| O-11 | Skill giao diện và văn bản trên máy: `design-taste-frontend` (Taste Skill) và `humanizer` trong `.claude/skills/` (không commit) | Done |
 | O-10 | Sửa sau khi kiểm tra với dữ liệu thật: bảng `ALL_*` lên trang Kết quả; chú thích thang màu ghi rõ là thang chung; bán kính vòng cây theo số node + so le (cây 497 node không còn dồn); bảng pivot nhiều tầng tiêu đề (E0) hiển thị đúng | Done |
 
 ## Việc cần làm tiếp theo
@@ -51,3 +65,5 @@ slide tiếng Anh. Phần huấn luyện model do nhóm chạy trên Colab, khô
 - [x] P1-1 nạp model, port `graph_ops`, parity test, mở `predict`
 - [ ] P3-2, P3-3 kiểm tra giao diện (cây, gauge, đường xác suất) với dữ liệu thật
 - [ ] P4-2 chạy thử Docker với torch CPU
+- [x] S-1 backend Sandbox trên Postgres
+- [ ] S-2 cấu trúc thư mục, S-3 Blog, S-4 Admin Sandbox

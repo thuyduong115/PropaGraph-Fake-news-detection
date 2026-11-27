@@ -31,6 +31,14 @@ class Settings(BaseSettings):
     user_username: str = "user"
     user_password: str = "user@123"
 
+    # Chế độ Sandbox (mạng xã hội mô phỏng Hải Lam): Postgres chạy bằng docker compose (service
+    # `db`, cổng 5433). Trống = tắt Sandbox. Test dùng `sqlite:///...` tạm.
+    database_url: str = "postgresql+psycopg://propagraph:propagraph@localhost:5433/propagraph_sim"
+    # Tạo bảng và nạp artifacts/sim/*.csv khi bảng `sim_users` còn trống
+    sim_autoseed: bool = True
+    # Model chấm điểm Sandbox: `<dataset>_profile` (mô phỏng không có embedding bert)
+    sim_model: str = "gossipcop_profile"
+
     @field_validator("cors_origins", mode="before")
     @classmethod
     def _split_origins(cls, value: object) -> object:

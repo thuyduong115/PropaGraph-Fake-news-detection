@@ -1,7 +1,8 @@
 # API
 
 Tài liệu tương tác (OpenAPI) tại `http://localhost:8000/docs` khi backend chạy. Mọi endpoint
-nằm dưới `/api`, chỉ đọc artifacts. Đăng nhập và quyền: [`accounts.md`](accounts.md).
+nằm dưới `/api` và chỉ đọc artifacts. Riêng `POST /api/sim/run` và `/api/sim/reset` ghi vào
+database mô phỏng (Postgres), không ghi `artifacts/`. Đăng nhập và quyền: [`accounts.md`](accounts.md).
 
 ## Endpoint
 
@@ -22,10 +23,34 @@ nằm dưới `/api`, chỉ đọc artifacts. Đăng nhập và quyền: [`accou
 | GET | `/api/results/figures` | user | `[{name, url}]` | xong |
 | GET | `/api/results/figures/{name}` | user | ảnh PNG | xong |
 | GET | `/api/admin/status` | admin | thư mục artifacts, thời điểm nạp, số đồ thị, bảng, hình, model | xong |
-| POST | `/api/admin/reload` | admin | nạp lại artifacts từ đĩa (không ghi gì) | xong |
+| POST | `/api/admin/reload` | admin | nạp lại artifacts từ đĩa và mở lại database mô phỏng (không ghi gì vào artifacts) | xong |
+| GET | `/api/sim/news?lang=&page=&size=` | user | blog Sandbox: tin mới nhất trước, `n_shares` theo đồng hồ mô phỏng, `correction` khi kiểm chứng viên đã đính chính; **không có nhãn** | xong |
+| GET | `/api/sim/news/{id}` | user | tin + danh sách lượt chia sẻ lại (`account`, `parent_user_id`, `t_h`) | xong |
+| GET | `/api/sim/overview?lang=` | admin | `n_news`, `n_running`, `n_high_risk` (`prob_fake > threshold`), danh sách xếp theo điểm trên phần cây đã hiện | xong |
+| GET | `/api/sim/news/{id}/story` | admin | các bản ngôn ngữ của cùng câu chuyện (cùng `pair_id`, nhãn, lượt chạy), vi trước | xong |
+| GET | `/api/sim/news/{id}/cascade?hours=` | admin | cây đã hiện: `nodes[{id, user_id, display_name, kind, depth, t_rel_h, parent}]`, `edges`; có `hours` thì cắt như `cut_time` | xong |
+| GET | `/api/sim/news/{id}/timeline` | admin | mốc `[0.5, 1, 2, 3, 6, 12, 24, null]`: `n_nodes_used`, `prob_fake` (`null` khi chưa có model); một lần forward | xong |
+| GET | `/api/sim/news/{id}/score?hours=` | admin | `{prob_fake, n_nodes_used, n_nodes_total, cutoff_h, model}`; **503** khi chưa có model | xong |
+| GET | `/api/sim/topics` | admin | 15 chủ đề có sẵn (`pair_id`, tiêu đề vi/en) để chọn khi chạy simulator | xong |
+| POST | `/api/sim/run` | admin | body `{scenario, n_bots?, seed?, sec_per_sim_hour=10, pair_id?}` → `{run_id, news_ids}`: sinh bản vi + en, lượt chia sẻ hiện dần theo đồng hồ | xong |
+| POST | `/api/sim/reset` | admin | xoá mọi tin do simulator sinh, giữ 60 tin nạp sẵn → `{removed}` | xong |
+| POST | `/api/sim/score/title` | admin | chấm tiêu đề bằng model E9 (e5 + profile) | chưa làm (S-5) |
 
 Mã lỗi: `401` chưa đăng nhập, `403` sai vai trò, `404` dataset/gid/bảng/hình không có, `422`
-tham số sai, `503` model hoặc model card chưa có.
+tham số sai, `503` model, model card hoặc database mô phỏng chưa có.
+
+## Chế độ Sandbox
+
+Dữ liệu: `artifacts/sim/{users,follows,news,shares}.csv`, sinh bằng
+`scripts/sim/gen_propagraph_sim.py --seed 42`. Khi khởi động, backend tạo bảng trong Postgres
+(`DATABASE_URL`) và nạp các CSV nếu bảng `users` còn trống (`SIM_AUTOSEED=1`).
+
+- Đồng hồ: tin nạp sẵn hiện đủ cây. Tin do `/sim/run` sinh có `elapsed_h = (bây giờ − lúc
+  chạy) / sec_per_sim_hour`; chỉ lượt chia sẻ có `t_h ≤ elapsed_h` được tính.
+- Đặc trưng: 10 cột hồ sơ thô được ánh xạ phân vị về phân bố user của
+  `graphs/<SIM_MODEL>_demo.pt` (`services/sim.py`), rồi qua `graph_ops.prepare` như Replay.
+- Model: `SIM_MODEL` (mặc định `gossipcop_profile`). Bộ mô phỏng không có embedding bert.
+- `prob_fake` ở đây chỉ minh họa luồng hoạt động. Số liệu của đồ án lấy từ Replay và notebook.
 
 ## Tóm tắt đồ thị
 

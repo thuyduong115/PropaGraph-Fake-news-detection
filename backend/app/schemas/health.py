@@ -13,5 +13,7 @@ class Health(BaseModel):
     models_loaded: list[str]
     synthetic: bool
     auth_required: bool
+    sim_ready: bool
+    sim_can_score: bool
     problems: list[str]
     notes: list[str]

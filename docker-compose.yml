@@ -1,6 +1,27 @@
 # docker compose up --build  →  frontend http://localhost:8080, backend http://localhost:8000
+# Chỉ database mô phỏng (backend chạy bằng `python scripts/run.py dev`): docker compose up -d db
+# Trên Windows chạy trong WSL: wsl docker compose up -d db (cổng 5433 tự chuyển về Windows).
 # Hoàn thiện và nghiệm thu ở BACKLOG P4-2.
 services:
+  db:
+    # Database của chế độ Sandbox (mạng xã hội mô phỏng Hải Lam). Backend tự tạo bảng và nạp
+    # artifacts/sim/*.csv khi bảng còn trống. Dữ liệu Replay (UPFD) không nằm ở đây.
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-propagraph}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-propagraph}
+      POSTGRES_DB: ${POSTGRES_DB:-propagraph_sim}
+    volumes:
+      - simdb:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
   backend:
     build:
       context: ./backend
@@ -21,6 +42,12 @@ services:
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin@123}
       USER_USERNAME: ${USER_USERNAME:-user}
       USER_PASSWORD: ${USER_PASSWORD:-user@123}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-propagraph}:${POSTGRES_PASSWORD:-propagraph}@db:5432/${POSTGRES_DB:-propagraph_sim}
+      SIM_AUTOSEED: ${SIM_AUTOSEED:-1}
+      SIM_MODEL: ${SIM_MODEL:-gossipcop_profile}
+    depends_on:
+      db:
+        condition: service_healthy
     volumes:
       - ./artifacts:/app/artifacts:ro
     ports:
@@ -35,3 +62,6 @@ services:
     ports:
       - "127.0.0.1:8080:80"
     restart: unless-stopped
+
+volumes:
+  simdb:

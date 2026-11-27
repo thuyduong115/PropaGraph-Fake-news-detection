@@ -13,6 +13,7 @@ Hệ thống **làm**:
 - Dự đoán thật/giả kèm xác suất bằng model GNN đã huấn luyện.
 - **Mô phỏng phát hiện sớm**: kéo thanh thời gian (0,5 giờ → toàn bộ), cây và xác suất cập nhật theo phần cây đã quan sát được.
 - Trang kết quả thực nghiệm và trang độ tin cậy dữ liệu, đọc từ các bảng/biểu đồ notebook xuất ra.
+- Chế độ **Sandbox** (thêm 28/11 theo [`plan.md`](../plan.md)): mạng xã hội hư cấu Hải Lam. Bot đăng tin giả, user mô phỏng chia sẻ tin thật, admin xem cây lan truyền và điểm rủi ro khi cây lớn dần. Dữ liệu ở Postgres, nhãn "MÔ PHỎNG" trên mọi trang; điểm ở đây không đưa vào báo cáo.
 
 Hệ thống **không làm**:
 - Không nhận URL hay văn bản tin tức mới. UPFD không có văn bản gốc, và đặc trưng user được tính từ lịch sử tweet không còn crawl được.
@@ -123,6 +124,9 @@ Số liệu trên trang Kết quả **chỉ** lấy từ `artifacts/tables` và 
 | GET | `/api/results/figures/{name}` | ảnh PNG |
 | POST | `/api/auth/login`, `/api/auth/logout`; GET `/api/auth/me` | đăng nhập hai vai trò `admin` / `user` ([tài khoản thử](accounts.md)) |
 | GET | `/api/admin/status`; POST `/api/admin/reload` | chỉ `admin`: tình trạng và nạp lại artifacts |
+| GET | `/api/sim/news`, `/api/sim/news/{id}` | blog Sandbox (không trả nhãn) |
+| GET | `/api/sim/overview`, `/api/sim/topics`, `/api/sim/news/{id}/{story,cascade,timeline,score}` | chỉ `admin`: theo dõi lan truyền và điểm rủi ro |
+| POST | `/api/sim/run`, `/api/sim/reset` | chỉ `admin`: sinh câu chuyện mới theo kịch bản, xoá tin đã sinh |
 
 Chi tiết, mã lỗi và định dạng `samples/*.json`: [`api.md`](api.md).
 
@@ -211,8 +215,9 @@ Song song (nhóm làm, không giao cho agent): chạy notebook trên Colab, vi�
 | P3 Trực quan hóa cây + phát hiện sớm | ⏳ đã chạy với dữ liệu thật (cây, thanh thời gian, gauge, đường xác suất); còn đo thời gian vẽ trong trình duyệt |
 | P4 Các trang còn lại + Docker | ⏳ Explorer, Results, DataReliability, About, Hệ thống, đăng nhập xong; Docker chưa chạy thử với torch |
 | P5 Nghiệm thu, video, v1.0.0 | ⬜ |
+| Sandbox (plan.md) | ⏳ S-1 backend + Postgres xong; S-2 thư mục, S-3 Blog, S-4 Admin đang làm; S-5 (E9), S-6 sau 30/11 |
 
-Cập nhật 12/11/2026. Chi tiết từng task: [`BACKLOG.md`](../BACKLOG.md).
+Cập nhật 28/11/2026. Chi tiết từng task: [`BACKLOG.md`](../BACKLOG.md).
 
 ---
 
@@ -225,6 +230,8 @@ python scripts/run.py setup
 python scripts/check_artifacts.py --skip-models   # bỏ --skip-models khi đã có model
 #    chưa có export: sinh dữ liệu GIẢ để làm giao diện, rồi đặt ARTIFACTS_DIR=.cache/dev-artifacts trong .env
 python scripts/run.py devdata
+# 1b. database Sandbox (Windows: chạy trong WSL), backend tự seed artifacts/sim/*.csv
+wsl docker compose up -d db
 # 2a. chạy dev: hai terminal
 python scripts/run.py dev         # backend :8000 (/docs)
 cd frontend && npm run dev        # frontend :5173

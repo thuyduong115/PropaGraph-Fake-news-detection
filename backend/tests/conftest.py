@@ -72,6 +72,7 @@ def make_settings(artifacts: Path, **overrides) -> Settings:
         admin_password=ADMIN[1],
         user_username=USER[0],
         user_password=USER[1],
+        database_url="",  # Sandbox tắt mặc định; test_sim.py bật bằng SQLite tạm
     )
     values.update(overrides)
     return Settings(**values)

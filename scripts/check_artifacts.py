@@ -109,6 +109,15 @@ def check_files(
 
     if not list(root.glob("figs/*.png")):
         report.warnings.append("Thư mục figs/ không có ảnh PNG; trang Results sẽ thiếu hình.")
+    sim_missing = [
+        f
+        for f in ("users.csv", "follows.csv", "news.csv", "shares.csv")
+        if not (root / "sim" / f).is_file()
+    ]
+    if sim_missing:
+        report.warnings.append(
+            f"Thiếu sim/{', sim/'.join(sim_missing)}: Sandbox không có dữ liệu mô phỏng."
+        )
 
     json_files = [f"samples/{ds}.json" for ds in DATASETS]
     if models:

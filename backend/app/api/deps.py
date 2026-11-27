@@ -6,10 +6,15 @@ from fastapi import Depends, HTTPException, Request
 
 from app.core.auth import ANONYMOUS, COOKIE_NAME, Authenticator, Principal
 from app.core.registry import DATASETS, Registry
+from app.services.sim import SimStore
 
 
 def get_registry(request: Request) -> Registry:
     return request.app.state.registry
+
+
+def get_sim(request: Request) -> SimStore:
+    return request.app.state.sim
 
 
 def get_auth(request: Request) -> Authenticator:

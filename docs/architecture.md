@@ -2,6 +2,8 @@
 
 ## Luồng dữ liệu
 
+Chế độ Replay (UPFD, số liệu của đồ án):
+
 ```text
 ┌──────────────────────┐  §10 xuất   ┌────────────────────┐  copy tay  ┌──────────────┐
 │ Colab notebook       │ ──────────► │ Drive: export/     │ ─────────► │ artifacts/   │
@@ -16,6 +18,17 @@
                                      └─────────────────────────────────────────────────┘
 ```
 
+Chế độ Sandbox (mạng xã hội hư cấu Hải Lam, chỉ minh họa):
+
+```text
+scripts/sim/gen_propagraph_sim.py ─► artifacts/sim/*.csv ─(seed khi bảng trống)─► Postgres
+                                                                                    │ ▲
+backend services/sim.py: đồng hồ phát lại, ánh xạ phân vị, model profile ◄─────────┘ │
+        │                                    POST /api/sim/run ghi tin mới ──────────┘
+        ▼ /api/sim/*
+frontend: Blog (user) · Admin Sandbox (admin)
+```
+
 ## Thành phần
 
 | Thành phần | Công nghệ | Ghi chú |
@@ -24,12 +37,14 @@
 | `scripts/check_artifacts.py` | Python stdlib | Chạy trước backend; không cần torch để kiểm tra file |
 | Backend | FastAPI, pydantic-settings, torch + torch_geometric (CPU) | Không DB, không hàng đợi; trạng thái chỉ là artifacts đã nạp trong RAM |
 | Frontend | Vite + React + TypeScript | Client sinh từ OpenAPI; không CDN ngoài khi build |
-| Docker (P4) | `docker compose` 2 service | `artifacts/` mount read-only |
+| Database Sandbox | Postgres 16 (`docker compose` service `db`), SQLAlchemy Core + psycopg | Chỉ chứa mạng xã hội mô phỏng; backend tự seed từ `artifacts/sim/*.csv` |
+| Docker (P4) | `docker compose` 3 service: `db`, `backend`, `frontend` | `artifacts/` mount read-only |
 
 ## Vì sao không có…
 
-- **Cơ sở dữ liệu**: ≤ 200 đồ thị / tập, chỉ đọc, nạp vào RAM dư sức. Thêm DB tạo thêm nguồn
-  sự thật thứ hai cho số liệu.
+- **Cơ sở dữ liệu cho Replay**: ≤ 200 đồ thị / tập, chỉ đọc, nạp vào RAM dư sức. Thêm DB tạo
+  thêm nguồn sự thật thứ hai cho số liệu. Sandbox thì cần ghi (simulator sinh tin mới), nên có
+  Postgres riêng chỉ cho dữ liệu mô phỏng.
 - **GPU**: model nhỏ, suy luận từng đồ thị; CPU đủ nhanh cho demo.
 - **Huấn luyện trong backend**: ngoài phạm vi (docs/development.md §1); mọi thay đổi model đi qua notebook.
 
@@ -45,9 +60,12 @@ backend/app/
   core/auth.py            hai tài khoản cấu hình, cookie phiên ký HMAC (docs/accounts.md)
   services/samples.py     đọc samples/*.json, tóm tắt cây, đếm node theo mốc
   services/results.py     đọc tables/*.csv, results.csv, figs/*.png (giữ nguyên chuỗi)
-  services/inference.py   chưa có model: báo 503 rõ ràng (P1-1)
+  services/inference.py   nạp model + đồ thị demo, xác suất fake theo label_map
+  services/sim_db.py      bảng Sandbox (users, follows, news, shares, sim_runs), seed CSV
+  services/sim_engine.py  Independent Cascade có độ trễ, port từ scripts/sim/
+  services/sim.py         đồng hồ phát lại, dựng cây, ánh xạ phân vị, chấm điểm
   api/                    health, auth, models, graphs (datasets, timeline), predict,
-                          results, admin
+                          results, admin, sim
 backend/tests/            41 test: API, auth, graphs, results, check_artifacts
 frontend/src/
   api/                    client (cookie cùng origin), useApi (cache theo URL), types

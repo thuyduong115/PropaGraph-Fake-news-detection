@@ -24,12 +24,16 @@ Không có mũi tên nào đi ngược từ backend hay frontend về `artifacts
 | Bộ nhớ backend | `app.state.registry` | `core/registry.py` lúc khởi động | Không: dẫn xuất | Có: khởi động lại |
 | Giao diện | trình duyệt | — | Không | — |
 | Diễn giải kết quả | `frontend/src/content/results.md` | Nhóm (người), qua PR | Có: lời của nhóm | — |
+| Mô phỏng (Sandbox) | `artifacts/sim/*.csv` → Postgres (`DATABASE_URL`) | Bộ sinh `scripts/sim/`; backend ghi khi `POST /api/sim/run`, `/reset` | Không: dữ liệu hư cấu, chỉ để minh họa | Có: xoá volume `simdb` hoặc `/api/sim/reset` |
 
 Quy tắc rút ra:
 
 - Mã trong repo không ghi vào `artifacts/`. Sai số liệu thì sửa notebook và xuất lại.
-- Không có cơ sở dữ liệu, hàng đợi hay bộ nhớ đệm lâu dài. Cache trong RAM chỉ dẫn xuất từ
-  artifacts đã nạp.
+- Database duy nhất là Postgres của chế độ Sandbox (quyết định 28/11, xem
+  `docs/open_questions.md` #11). Nó chỉ chứa mạng xã hội mô phỏng, không chứa số liệu thực
+  nghiệm hay tài khoản đăng nhập. Không có hàng đợi; cache trong RAM chỉ dẫn xuất từ artifacts.
+- Điểm trên dữ liệu mô phỏng không được đưa vào báo cáo như kết quả. Mọi trang Sandbox gắn
+  nhãn "MÔ PHỎNG".
 - Diễn giải kết quả là lời của nhóm. Agent không viết, không sinh tự động.
 
 ## 2. Phạm vi sản phẩm
@@ -41,6 +45,7 @@ Quy tắc rút ra:
 | Dự đoán thật/giả kèm xác suất bằng model GNN đã huấn luyện | Kiểm chứng tin tức thực tế |
 | Mô phỏng phát hiện sớm theo mốc thời gian | Crawl Twitter hay tính lại đặc trưng user |
 | Trang kết quả thực nghiệm và độ tin cậy dữ liệu, đọc từ artifacts | Tự tính, làm tròn lại hay "làm đẹp" số liệu notebook |
+| Sandbox: mạng xã hội hư cấu Hải Lam (blog, cây lan truyền, simulator), chấm điểm bằng model profile | Đăng lên nền tảng thật, gọi API mạng xã hội ngoài, nhắc người hay tổ chức có thật |
 
 Lý do không nhận tin mới: UPFD không có văn bản gốc, và đặc trưng user được tính từ lịch sử
 tweet không còn crawl được.
@@ -62,6 +67,7 @@ báo.
 | `tables/*.csv` | Có (ít nhất một) | `/api/results/tables` |
 | `results.csv` | Có | trang Results |
 | `figs/*.png` | Không (cảnh báo nếu trống) | `/api/results/figures` |
+| `sim/{users,follows,news,shares}.csv` | Không (cảnh báo nếu thiếu) | seed database Sandbox |
 
 Dataset: `politifact`, `gossipcop`. Feature: `profile`, `bert`.
 
@@ -75,6 +81,7 @@ Mọi endpoint nằm dưới `/api`. Bảng đầy đủ ở docs/development.md
 | `POST /api/predict` trên `gid` có sẵn trong đồ thị demo | Endpoint huấn luyện, upload model hay upload đồ thị |
 | `/api/auth/*`: đăng nhập hai tài khoản cấu hình (docs/accounts.md) | Bảng người dùng, đăng ký tài khoản, lưu mật khẩu vào file |
 | `/api/admin/status`, `POST /api/admin/reload` (chỉ đọc lại artifacts) | Endpoint ghi vào `artifacts/` |
+| `/api/sim/*`; `POST /api/sim/run`, `/reset` ghi vào database mô phỏng | Endpoint nhận nội dung tin do người dùng gõ (tin mới lấy nội dung từ tin mẫu cùng chủ đề) |
 
 Định dạng `samples/<dataset>.json` và nhóm bảng kết quả: `docs/api.md`.
 
@@ -127,5 +134,6 @@ cho báo cáo.
 2. Không file mã nào ghi vào `artifacts/`.
 3. Không con số thực nghiệm nào xuất hiện trong mã nguồn hay chuỗi i18n.
 4. Footer mọi trang có câu miễn trừ.
-5. Không endpoint nào nhận dữ liệu tin tức mới.
+5. Không endpoint nào nhận dữ liệu tin tức mới. `POST /api/sim/run` chỉ nhận kịch bản, số bot,
+   seed, tốc độ và mã chủ đề có sẵn.
 6. `tests/test_parity.py` xanh trên artifacts hiện hành.

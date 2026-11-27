@@ -4,8 +4,9 @@
 line-length = 100
 target-version = "py310"
 # .claude chứa skill bên thứ ba (impeccable, ui-ux-pro-max), không phải mã dự án;
-# artifacts/models/gnn_model.py sinh tự động từ notebook, không sửa tay.
-extend-exclude = [".claude", "notebooks", "artifacts", "frontend"]
+# artifacts/models/gnn_model.py sinh tự động từ notebook, không sửa tay; scripts/sim/ là bộ sinh
+# dữ liệu mô phỏng của nhóm, giữ nguyên văn để sinh lại đúng artifacts/sim.
+extend-exclude = [".claude", "notebooks", "artifacts", "frontend", "scripts/sim"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM"]
@@ -17,5 +18,5 @@ known-first-party = ["app", "tests"]
 line-length = 100
 target-version = ["py310"]
 extend-exclude = '''
-/(\.claude|notebooks|artifacts|frontend)/
+/(\.claude|notebooks|artifacts|frontend|scripts/sim)/
 '''

@@ -39,4 +39,10 @@ def reload(request: Request) -> AdminStatus:
         request.app.state.settings.artifacts_path, request.app.state.settings.device
     )
     request.app.state.registry = reg
+    from app.main import open_sim
+
+    old = request.app.state.sim
+    request.app.state.sim = open_sim(request.app.state.settings, reg)
+    if old.engine is not None:
+        old.engine.dispose()
     return _status(reg)

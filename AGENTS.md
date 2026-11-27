@@ -112,8 +112,11 @@ python scripts/run.py web      # eslint đã nằm trong lint; đây là typeche
 - Tài liệu, comment, thông báo lỗi cho người dùng, commit: **tiếng Việt có dấu**. Tên biến,
   hàm, khoá cấu hình, tên endpoint: tiếng Anh.
 - Máy phát triển chạy Windows: dùng `python scripts/run.py …` thay cho `make`.
-- Skill giao diện (`.claude/skills/impeccable`, `.claude/skills/ui-ux-pro-max`) là mã bên thứ
-  ba, chỉ dùng khi làm frontend (P3–P4); không sửa, không lint. `.claude/` bị `.gitignore`,
+- Skill giao diện (`.claude/skills/impeccable`, `.claude/skills/ui-ux-pro-max`,
+  `.claude/skills/design-taste-frontend`) là mã bên thứ ba, chỉ dùng khi làm frontend;
+  `design-taste-frontend` viết cho landing page, nên chỉ lấy phần hợp với app (một hệ nút/thẻ,
+  mép đều, hover, focus, reduced-motion), không lấy hero, ảnh stock, shader. Chuỗi giao diện và
+  docs viết theo `.claude/skills/humanizer`; không sửa, không lint. `.claude/` bị `.gitignore`,
   không đưa lên repo: mỗi máy tự chép skill vào `.claude/skills/`.
 
 ## Thứ tự triển khai
