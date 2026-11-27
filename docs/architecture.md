@@ -74,9 +74,11 @@ apps/frontend/src/
   components/             PropagationTree, TimeSlider, PredictionGauge, EarlyCurve,
                           TimeLegend, Sparkline, ResultTable, Segmented, StateView, Layout
   pages/                  Login, Explorer, GraphDetail, Results, DataReliability, About,
-                          Admin, NotFound; blog/ (Blog, BlogPost)
+                          Admin, NotFound; sandbox/BotFarm (trang /botfarm độc lập)
+  social/                 cổng mạng xã hội kiểu X: SocialLayout (3 cột, phiên thành viên),
+                          pages (Home, PostPage, ProfilePage, AuthPage), components, social.css
   pages/sandbox/          Overview, CascadeView, Compare, Simulator (chỉ admin)
-  components/sim/         Avatar, SimBadge, CorrectionNote, KindLegend, SandboxNav
+  components/sim/         Avatar, SimBadge, KindLegend, SandboxNav
   api/useSimTree.ts       cây + timeline của một tin Sandbox, gọi lại khi đang lan
   api/useLive.ts          gọi lại định kỳ khi tin đang lan (không cache)
   lib/                    tree (bố cục radial d3-hierarchy), timeScale, format, markdown

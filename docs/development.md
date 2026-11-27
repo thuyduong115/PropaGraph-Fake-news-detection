@@ -216,7 +216,7 @@ Song song (nhóm làm, không giao cho agent): chạy notebook trên Colab, vi�
 | P3 Trực quan hóa cây + phát hiện sớm | ⏳ đã chạy với dữ liệu thật (cây, thanh thời gian, gauge, đường xác suất); còn đo thời gian vẽ trong trình duyệt |
 | P4 Các trang còn lại + Docker | ⏳ Explorer, Results, DataReliability, About, Hệ thống, đăng nhập xong; Docker chưa chạy thử với torch |
 | P5 Nghiệm thu, video, v1.0.0 | ⬜ |
-| Sandbox (plan.md) | ⏳ S-1 backend + Postgres, S-2 thư mục, S-3 Blog, S-4 Admin Sandbox xong (đã chạy thử trọn luồng simulator trên Edge); S-5 (E9), S-6 sau 30/11 |
+| Sandbox (plan.md) | ⏳ S-1 backend + Postgres, S-2 thư mục, S-3 Blog, S-4 Admin Sandbox xong (đã chạy thử trọn luồng simulator trên Edge); S-6 cổng mạng xã hội `/social` (đăng ký, đăng bài, thích, chia sẻ lại, theo dõi) và Trại bot `/botfarm` xong; S-5 (E9) sau 30/11 |
 
 Cập nhật 28/11/2026. Chi tiết từng task: [`BACKLOG.md`](../BACKLOG.md).
 

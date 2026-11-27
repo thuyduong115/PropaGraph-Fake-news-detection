@@ -181,7 +181,8 @@ class SimStore:
 
     def spawn_bots(self, n: int, rng: random.Random) -> list[str]:
         """Tạo `n` tài khoản bot mới (hồ sơ kiểu bot của bộ sinh), cho chúng theo dõi nhau và
-        theo dõi đại trà 40 người. Trả user_id theo thứ tự tạo."""
+        theo dõi đại trà 40 người; mỗi bot có 6 người thường theo dõi. Trả user_id theo thứ tự
+        tạo."""
         ids = self.next_user_ids(n)
         handles = {u["handle"] for u in self.users.values()}
         humans = sorted(u for u, r in self.users.items() if r["kind"] in HUMAN_KINDS)
@@ -220,6 +221,9 @@ class SimStore:
                     edges.add((a, b))
             for v in rng.sample(humans, min(40, len(humans))):
                 edges.add((a, v))
+            # vài người thường theo dõi nhầm bot (như bộ sinh gốc), nên tin có thể lan ra ngoài
+            for v in rng.sample(humans, min(6, len(humans))):
+                edges.add((v, a))
         assert self.engine is not None
         with self.engine.begin() as c:
             c.execute(insert(db.users), rows)

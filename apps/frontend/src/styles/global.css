@@ -1577,3 +1577,194 @@ a.btn {
   width: 18px;
   height: 18px;
 }
+
+/* ---------- Trại bot ---------- */
+.nav-out {
+  color: var(--accent) !important;
+}
+
+.farm-form {
+  display: grid;
+  grid-template-columns: minmax(220px, 2fr) repeat(2, minmax(180px, 1fr)) auto;
+  align-items: end;
+  gap: 16px;
+  padding: 16px;
+  margin-bottom: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+@media (max-width: 860px) {
+  .farm-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.farm-count-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.farm-count-row input {
+  flex: 1;
+  min-height: auto;
+  padding: 0;
+  border: 0;
+}
+
+.farm-count-value {
+  min-width: 2.5ch;
+  font-size: 1.4rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.farm-launch {
+  min-height: 44px;
+}
+
+.farm .actions {
+  margin: 12px 0 20px;
+}
+
+.farm-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+@media (min-width: 980px) {
+  .farm-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  }
+}
+
+.farm-panel {
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  min-width: 0;
+}
+
+.farm-panel h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 1rem;
+}
+
+.farm-bots {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 8px;
+  max-height: 520px;
+  overflow: auto;
+}
+
+.farm-bots li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  animation: farm-in 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.farm-bots .kind-tag {
+  display: none;
+}
+
+.farm-bots .badge {
+  flex: none;
+  white-space: nowrap;
+}
+
+@keyframes farm-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.farm-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 520px;
+  overflow: auto;
+  font-size: 0.88rem;
+}
+
+.farm-log li {
+  display: grid;
+  grid-template-columns: 7.5ch minmax(0, 1fr);
+  gap: 10px;
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.farm-log li.is-post {
+  background: var(--fake-bg);
+}
+
+.farm-log li.is-human strong {
+  color: var(--k-ordinary);
+}
+
+.farm-log li.is-bot strong {
+  color: var(--k-bot);
+}
+
+.farm-log-time {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.farm-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.farm-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--text);
+  color: var(--bg);
+}
+
+.farm-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.farm-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.farm-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px 16px 48px;
+}

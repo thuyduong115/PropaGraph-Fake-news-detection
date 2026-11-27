@@ -24,7 +24,7 @@ export default function Layout() {
   const { me, logout } = useAuth();
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const simulated = pathname.startsWith("/blog") || pathname.startsWith("/sandbox");
+  const simulated = pathname.startsWith("/sandbox");
   const [theme, setTheme] = useState<Theme>(initialTheme);
   const health = useApi<Health>("/health");
 
@@ -49,7 +49,6 @@ export default function Layout() {
   const signedIn = me && me.username !== "anonymous";
   const nav = [
     { to: "/", key: "nav.explorer", end: true },
-    { to: "/blog", key: "nav.blog" },
     ...(me?.role === "admin" ? [{ to: "/sandbox", key: "nav.sandbox" }] : []),
     { to: "/results", key: "nav.results" },
     { to: "/data-reliability", key: "nav.dataReliability" },
@@ -75,6 +74,14 @@ export default function Layout() {
         </NavLink>
         {me && (
           <nav className="nav" aria-label={t("nav.label")}>
+            <a href="/social" className="nav-out" target="_blank" rel="noreferrer">
+              {t("nav.social")}
+            </a>
+            {me?.role === "admin" && (
+              <a href="/botfarm" className="nav-out" target="_blank" rel="noreferrer">
+                {t("nav.botfarm")}
+              </a>
+            )}
             {nav.map((item) => (
               <NavLink key={item.to} to={item.to} end={item.end}>
                 {t(item.key)}

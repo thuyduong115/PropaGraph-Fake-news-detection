@@ -100,15 +100,18 @@ feature, cutoff_h}`; `gid` ngoài tập demo trả `404`.
 | `/data-reliability` | DataReliability | phát hiện ở notebook §1 qua `/api/results/*` |
 | `/about` | About | phương pháp, nhóm, miễn trừ (chuỗi i18n) |
 | `/admin` | Hệ thống (chỉ `admin`) | `/api/admin/status` |
-| `/blog` | Blog mô phỏng: bảng tin vi/en (không hiện nhãn) | `/api/sim/news` |
-| `/blog/:id` | Chi tiết tin mô phỏng, người chia sẻ lại, đính chính | `/api/sim/news/{id}` |
+| `/social/login` | Cổng mạng xã hội: đăng nhập / đăng ký thành viên | `/api/social/login`, `/register` |
+| `/social` | Dòng thời gian kiểu X (Dành cho bạn / Đang theo dõi), soạn bài, thích, chia sẻ lại; không hiện nhãn | `/api/social/timeline`, `/sidebar` |
+| `/social/p/:id`, `/social/u/:handle` | Bài + người chia sẻ lại; trang hồ sơ | `/api/social/posts/{id}`, `/users/{handle}` |
+| `/botfarm` | Trại bot (trang độc lập, chỉ `admin`): tạo bot hàng loạt, nhật ký chia sẻ | `POST /api/sim/bots/campaign`, `/api/sim/news/{id}` |
 | `/sandbox` | Tổng quan Sandbox (chỉ `admin`): tin xếp theo điểm rủi ro | `/api/sim/overview` |
 | `/sandbox/news/:id` | Cây mô phỏng màu theo loại tài khoản, thanh trượt Δ giờ, mốc đính chính, điểm | `/api/sim/news/{id}/cascade`, `/timeline` |
 | `/sandbox/news/:id/compare` | Bản vi và en của cùng câu chuyện, chung thanh trượt | `/api/sim/news/{id}/story`, `/cascade`, `/timeline` |
 | `/sandbox/simulator` | Chọn kịch bản, chủ đề, số bot, tốc độ, seed; xoá tin đã sinh | `/api/sim/topics`, `POST /api/sim/run`, `/reset` |
 
-Đổi route thì cập nhật bảng này và `apps/frontend/src/App.tsx`. Mọi route `/blog*` và `/sandbox*` hiện
-banner "MÔ PHỎNG" (`components/Layout.tsx`).
+Đổi route thì cập nhật bảng này và `apps/frontend/src/App.tsx`. Route `/sandbox*` hiện banner "MÔ PHỎNG"
+(`components/Layout.tsx`); cổng `/social*` và `/botfarm` có nhãn MÔ PHỎNG và câu miễn trừ trong
+layout riêng. `/blog*` cũ chuyển hướng sang `/social`.
 
 Dữ liệu giả (`tools/make_dev_artifacts.py`, đánh dấu `"synthetic": true`) chỉ để làm giao
 diện. Khi đang nạp dữ liệu giả, mọi trang hiện cảnh báo; không chụp màn hình hay lấy số từ đó

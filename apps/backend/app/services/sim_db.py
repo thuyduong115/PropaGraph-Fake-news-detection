@@ -75,7 +75,7 @@ news = Table(
     Column("news_id", String(16), primary_key=True),
     Column("pair_id", String(16), nullable=False),
     Column("topic", String(32)),
-    Column("label", String(8), nullable=False),
+    Column("label", String(16), nullable=False),  # fake | real | unlabeled (bài thành viên)
     Column("lang", String(4), nullable=False),
     Column("title", Text, nullable=False),
     Column("body", Text),
@@ -143,8 +143,17 @@ def make_engine(url: str) -> Engine:
     return create_engine(url, pool_pre_ping=True, connect_args=connect_args)
 
 
+# Thay đổi cột sau khi bảng đã có trên Postgres (create_all không sửa bảng cũ). Mỗi câu phải
+# chạy lại được nhiều lần.
+PG_MIGRATIONS = ("ALTER TABLE news ALTER COLUMN label TYPE VARCHAR(16)",)
+
+
 def ensure_schema(engine: Engine) -> None:
     meta.create_all(engine)
+    if engine.dialect.name == "postgresql":
+        with engine.begin() as c:
+            for sql in PG_MIGRATIONS:
+                c.exec_driver_sql(sql)
 
 
 def is_empty(engine: Engine) -> bool:

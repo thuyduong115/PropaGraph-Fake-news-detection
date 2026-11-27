@@ -23,7 +23,8 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     } catch {
       /* body không phải JSON */
     }
-    if (resp.status === 401 && !path.startsWith("/auth/")) {
+    // 401 của cổng mạng xã hội (/social) là phiên thành viên, không phải phiên console.
+    if (resp.status === 401 && !path.startsWith("/auth/") && !path.startsWith("/social/")) {
       window.dispatchEvent(new Event(UNAUTHORIZED_EVENT));
     }
     throw new ApiError(resp.status, message);

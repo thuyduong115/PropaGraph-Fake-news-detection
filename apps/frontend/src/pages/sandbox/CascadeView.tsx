@@ -56,7 +56,7 @@ export default function CascadeView() {
                   <Columns2 size={16} aria-hidden="true" />
                   {t("sandbox.compare")}
                 </Link>
-                <Link className="btn" to={`/blog/${id}`}>
+                <Link className="btn" to={`/social/p/${id}`}>
                   <Newspaper size={16} aria-hidden="true" />
                   {t("sandbox.openBlog")}
                 </Link>
