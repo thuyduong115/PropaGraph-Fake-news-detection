@@ -1690,6 +1690,18 @@ a.btn {
   white-space: nowrap;
 }
 
+.farm-bots .account {
+  flex: 1;
+  min-width: 0;
+}
+
+.farm-bots .account-name {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 @keyframes farm-in {
   from {
     opacity: 0;
