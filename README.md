@@ -90,47 +90,51 @@ huấn luyện, E0–E6            model, đồ thị,                       │
 
 **Dữ liệu (`artifacts/`) không nằm trong repo.** Đây là mô hình đã huấn luyện, đồ thị demo và
 bảng kết quả do notebook xuất ra. Thầy cô hoặc người cần chạy với dữ liệu thật vui lòng liên hệ
-nhóm để nhận thư mục này; cách đặt thư mục ở [`scripts/fetch_artifacts.md`](scripts/fetch_artifacts.md).
+nhóm để nhận thư mục này; cách đặt thư mục ở [`tools/fetch_artifacts.md`](tools/fetch_artifacts.md).
 Chưa có artifacts vẫn xem được giao diện bằng **dữ liệu giả** (bước 2b), khi đó giao diện hiện
 cảnh báo "dữ liệu giả".
 
 ```bash
 # 1. Cài đặt lần đầu: môi trường ảo .venv, thư viện backend, thư viện frontend
-python scripts/run.py setup
+python tools/run.py setup
+#    Cấu hình: sao chép mẫu rồi điền các giá trị <...> (mật khẩu, AUTH_SECRET)
+cp .env.example .env
 #    PyTorch và PyTorch Geometric bản CPU, đúng phiên bản mô hình yêu cầu
 .venv/Scripts/python -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu   # Linux/macOS: .venv/bin/python
-.venv/Scripts/python -m pip install -e "backend[ml]"
+.venv/Scripts/python -m pip install -e "apps/backend[ml]"
 
 # 2a. Có artifacts: đặt vào ./artifacts rồi kiểm tra đủ file, đúng phiên bản
-python scripts/check_artifacts.py
+python tools/check_artifacts.py
 # 2b. Chưa có artifacts: sinh dữ liệu giả, rồi thêm ARTIFACTS_DIR=.cache/dev-artifacts vào .env
-python scripts/run.py devdata
+python tools/run.py devdata
 
 # 3. Chạy (hai cửa sổ terminal)
-python scripts/run.py dev          # backend  http://localhost:8000
-cd frontend && npm run dev         # frontend http://localhost:5173
+python tools/run.py db           # Postgres của chế độ Sandbox (Docker; Windows qua WSL)
+python tools/run.py dev          # backend  http://localhost:8000
+cd apps/frontend && npm run dev  # frontend http://localhost:5173
 ```
 
 Đăng nhập bằng tài khoản thử ở [`docs/accounts.md`](docs/accounts.md). Có thể chạy bằng Docker
-(`docker compose up --build`, giao diện ở `http://localhost:8080`); cấu hình Docker đã có nhưng
+(`docker compose --env-file .env -f infra/docker-compose.yml up --build`, giao diện ở `http://localhost:8080`); cấu hình Docker đã có nhưng
 chưa được kiểm thử đầy đủ với PyTorch.
 
 **Kiểm thử:**
 
 ```bash
-python scripts/run.py test         # pytest backend, gồm parity test (tự bỏ qua nếu thiếu artifacts)
-python scripts/run.py lint         # ruff, black, eslint, prettier
+python tools/run.py test         # pytest backend, gồm parity test (tự bỏ qua nếu thiếu artifacts)
+python tools/run.py lint         # ruff, black, eslint, prettier
 ```
 
 ## Cấu trúc repo
 
 ```text
-backend/        API FastAPI: nạp artifacts, cắt cây theo thời gian, suy luận, bảng kết quả, test
-frontend/       Giao diện React + TypeScript (Vite)
-scripts/        Cài đặt, chạy, kiểm tra artifacts, sinh dữ liệu giả
-docs/           API, kiến trúc, tài khoản thử, đặc tả và kế hoạch phát triển
-artifacts/      (không có trong repo) mô hình và dữ liệu do notebook xuất ra
-notebooks/      (không có trong repo) notebook huấn luyện và thực nghiệm, chạy trên Colab
+apps/backend/    API FastAPI: nạp artifacts, cắt cây theo thời gian, suy luận, bảng kết quả, Sandbox
+apps/frontend/   Giao diện React + TypeScript (Vite)
+infra/           docker-compose: Postgres của Sandbox, backend, frontend
+tools/           Cài đặt, chạy, kiểm tra artifacts, sinh dữ liệu giả và dữ liệu mô phỏng
+docs/            API, kiến trúc, tài khoản thử, đặc tả và kế hoạch phát triển
+artifacts/       (không có trong repo) mô hình và dữ liệu do notebook xuất ra
+notebooks/       (không có trong repo) notebook huấn luyện và thực nghiệm, chạy trên Colab
 ```
 
 Notebook huấn luyện và thực nghiệm được nhóm giữ riêng, không công bố trong repo này.

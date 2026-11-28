@@ -1,28 +1,34 @@
-# Dùng trên Linux / WSL / CI. Trên Windows không có make: python scripts/run.py <lệnh>
+# Dùng trên Linux / WSL / CI. Trên Windows không có make: python tools/run.py <lệnh>
 PY ?= python
 
-.PHONY: setup dev web test lint format check docker
+.PHONY: setup dev web test lint format check docker db
 
 setup:
-	$(PY) scripts/run.py setup
+	$(PY) tools/run.py setup
 
 dev:
-	$(PY) scripts/run.py dev
+	$(PY) tools/run.py dev
 
 test:
-	$(PY) scripts/run.py test
+	$(PY) tools/run.py test
 
 lint:
-	$(PY) scripts/run.py lint
+	$(PY) tools/run.py lint
 
 format:
-	$(PY) scripts/run.py format
+	$(PY) tools/run.py format
 
 check:
-	$(PY) scripts/check_artifacts.py
+	$(PY) tools/check_artifacts.py
 
 web:
-	$(PY) scripts/run.py web
+	$(PY) tools/run.py web
+
+# compose chạy với -f infra/... sẽ tìm infra/.env, nên chỉ rõ .env ở gốc repo
+COMPOSE = docker compose --env-file .env -f infra/docker-compose.yml
 
 docker:
-	docker compose up --build
+	$(COMPOSE) up --build
+
+db:
+	$(COMPOSE) up -d db

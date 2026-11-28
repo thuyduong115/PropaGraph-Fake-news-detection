@@ -28,7 +28,7 @@ notebooks/*.ipynb
 
 # Node / frontend
 node_modules/
-frontend/dist/
+apps/frontend/dist/
 *.tsbuildinfo
 
 # Cache, file tạm
@@ -45,3 +45,9 @@ Thumbs.db
 
 # Skill của Claude Code (bên thứ ba), chỉ dùng trên máy, không đưa lên repo
 .claude/
+
+# Hướng dẫn
+AGENTS.md
+CLAUDE.md
+BACKLOG.md
+plan.md

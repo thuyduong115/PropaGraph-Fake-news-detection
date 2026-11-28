@@ -23,13 +23,17 @@ Không có mũi tên nào đi ngược từ backend hay frontend về `artifacts
 | Artifacts | `artifacts/` (không commit) | Người copy tay từ Drive | Không: bản sao của export | Có: copy lại |
 | Bộ nhớ backend | `app.state.registry` | `core/registry.py` lúc khởi động | Không: dẫn xuất | Có: khởi động lại |
 | Giao diện | trình duyệt | — | Không | — |
-| Diễn giải kết quả | `frontend/src/content/results.md` | Nhóm (người), qua PR | Có: lời của nhóm | — |
+| Diễn giải kết quả | `apps/frontend/src/content/results.md` | Nhóm (người), qua PR | Có: lời của nhóm | — |
+| Mô phỏng (Sandbox) | `artifacts/sim/*.csv` → Postgres (`DATABASE_URL`) | Bộ sinh `tools/sim/`; backend ghi khi `POST /api/sim/run`, `/reset` | Không: dữ liệu hư cấu, chỉ để minh họa | Có: xoá volume `simdb` hoặc `/api/sim/reset` |
 
 Quy tắc rút ra:
 
 - Mã trong repo không ghi vào `artifacts/`. Sai số liệu thì sửa notebook và xuất lại.
-- Không có cơ sở dữ liệu, hàng đợi hay bộ nhớ đệm lâu dài. Cache trong RAM chỉ dẫn xuất từ
-  artifacts đã nạp.
+- Database duy nhất là Postgres của chế độ Sandbox (quyết định 28/11, xem
+  `docs/open_questions.md` #11). Nó chỉ chứa mạng xã hội mô phỏng, không chứa số liệu thực
+  nghiệm hay tài khoản đăng nhập. Không có hàng đợi; cache trong RAM chỉ dẫn xuất từ artifacts.
+- Điểm trên dữ liệu mô phỏng không được đưa vào báo cáo như kết quả. Mọi trang Sandbox gắn
+  nhãn "MÔ PHỎNG".
 - Diễn giải kết quả là lời của nhóm. Agent không viết, không sinh tự động.
 
 ## 2. Phạm vi sản phẩm
@@ -41,13 +45,14 @@ Quy tắc rút ra:
 | Dự đoán thật/giả kèm xác suất bằng model GNN đã huấn luyện | Kiểm chứng tin tức thực tế |
 | Mô phỏng phát hiện sớm theo mốc thời gian | Crawl Twitter hay tính lại đặc trưng user |
 | Trang kết quả thực nghiệm và độ tin cậy dữ liệu, đọc từ artifacts | Tự tính, làm tròn lại hay "làm đẹp" số liệu notebook |
+| Sandbox: mạng xã hội hư cấu Hải Lam (blog, cây lan truyền, simulator), chấm điểm bằng model profile | Đăng lên nền tảng thật, gọi API mạng xã hội ngoài, nhắc người hay tổ chức có thật |
 
 Lý do không nhận tin mới: UPFD không có văn bản gốc, và đặc trưng user được tính từ lịch sử
 tweet không còn crawl được.
 
 ## 3. Artifacts mong đợi
 
-Kiểm tra bằng `python scripts/check_artifacts.py`. Thiếu file bắt buộc là lỗi, không phải cảnh
+Kiểm tra bằng `python tools/check_artifacts.py`. Thiếu file bắt buộc là lỗi, không phải cảnh
 báo.
 
 | Đường dẫn | Bắt buộc | Dùng ở |
@@ -62,6 +67,7 @@ báo.
 | `tables/*.csv` | Có (ít nhất một) | `/api/results/tables` |
 | `results.csv` | Có | trang Results |
 | `figs/*.png` | Không (cảnh báo nếu trống) | `/api/results/figures` |
+| `sim/{users,follows,news,shares}.csv` | Không (cảnh báo nếu thiếu) | seed database Sandbox |
 
 Dataset: `politifact`, `gossipcop`. Feature: `profile`, `bert`.
 
@@ -75,6 +81,9 @@ Mọi endpoint nằm dưới `/api`. Bảng đầy đủ ở docs/development.md
 | `POST /api/predict` trên `gid` có sẵn trong đồ thị demo | Endpoint huấn luyện, upload model hay upload đồ thị |
 | `/api/auth/*`: đăng nhập hai tài khoản cấu hình (docs/accounts.md) | Bảng người dùng, đăng ký tài khoản, lưu mật khẩu vào file |
 | `/api/admin/status`, `POST /api/admin/reload` (chỉ đọc lại artifacts) | Endpoint ghi vào `artifacts/` |
+| `/api/admin/moderation`, `/users`, `/sim-status`: kiểm duyệt và khoá tài khoản trong database mô phỏng | Xoá dữ liệu artifacts; coi quyết định kiểm duyệt là kết luận kiểm chứng |
+| `/api/sim/*`; `POST /api/sim/run`, `/reset`, `/bots/campaign` ghi vào database mô phỏng |
+| `/api/social/*`: thành viên đăng ký, đăng bài ngắn, thích, chia sẻ lại, theo dõi trong mạng mô phỏng | Đăng lên nền tảng thật; dùng bài thành viên làm số liệu | Endpoint nhận nội dung tin do người dùng gõ (tin mới lấy nội dung từ tin mẫu cùng chủ đề) |
 
 Định dạng `samples/<dataset>.json` và nhóm bảng kết quả: `docs/api.md`.
 
@@ -91,11 +100,24 @@ feature, cutoff_h}`; `gid` ngoài tập demo trả `404`.
 | `/results` | Results | `/api/results/*` + diễn giải trong `content/results.md` |
 | `/data-reliability` | DataReliability | phát hiện ở notebook §1 qua `/api/results/*` |
 | `/about` | About | phương pháp, nhóm, miễn trừ (chuỗi i18n) |
-| `/admin` | Hệ thống (chỉ `admin`) | `/api/admin/status` |
+| `/admin/system` | Trạng thái hệ thống (chỉ `admin`): artifacts, nạp lại, database mô phỏng | `/api/admin/status`, `/reload`, `/sim-status` |
+| `/admin/models` | Model (chỉ `admin`): nguyên văn model card, tình trạng nạp | `/api/models`, `/api/health` |
+| `/admin/moderation` | Kiểm duyệt bài đăng (chỉ `admin`): điểm model, đồng ý / từ chối | `/api/admin/moderation` |
+| `/admin/users` | Người dùng (chỉ `admin`): mọi tài khoản mô phỏng, khoá / mở khoá | `/api/admin/users` |
+| `/social/login` | Cổng mạng xã hội: đăng nhập / đăng ký thành viên | `/api/social/login`, `/register` |
+| `/social` | Dòng thời gian kiểu X (Dành cho bạn / Đang theo dõi), soạn bài, thích, chia sẻ lại; không hiện nhãn | `/api/social/timeline`, `/sidebar` |
+| `/social/p/:id`, `/social/u/:handle` | Bài + người chia sẻ lại; trang hồ sơ | `/api/social/posts/{id}`, `/users/{handle}` |
+| `/botfarm` | Trại bot (trang độc lập, chỉ `admin`): tạo bot hàng loạt, nhật ký chia sẻ | `POST /api/sim/bots/campaign`, `/api/sim/news/{id}` |
+| `/sandbox` | Tổng quan Sandbox (chỉ `admin`): tin xếp theo điểm rủi ro | `/api/sim/overview` |
+| `/sandbox/news/:id` | Cây mô phỏng màu theo loại tài khoản, thanh trượt Δ giờ, mốc đính chính, điểm | `/api/sim/news/{id}/cascade`, `/timeline` |
+| `/sandbox/news/:id/compare` | Bản vi và en của cùng câu chuyện, chung thanh trượt | `/api/sim/news/{id}/story`, `/cascade`, `/timeline` |
+| `/sandbox/simulator` | Chọn kịch bản, chủ đề, số bot, tốc độ, seed; xoá tin đã sinh | `/api/sim/topics`, `POST /api/sim/run`, `/reset` |
 
-Đổi route thì cập nhật bảng này và `frontend/src/App.tsx`.
+Đổi route thì cập nhật bảng này và `apps/frontend/src/App.tsx`. Route `/sandbox*` hiện banner "MÔ PHỎNG"
+(`components/Layout.tsx`); cổng `/social*` và `/botfarm` có nhãn MÔ PHỎNG và câu miễn trừ trong
+layout riêng. `/blog*` cũ chuyển hướng sang `/social`.
 
-Dữ liệu giả (`scripts/make_dev_artifacts.py`, đánh dấu `"synthetic": true`) chỉ để làm giao
+Dữ liệu giả (`tools/make_dev_artifacts.py`, đánh dấu `"synthetic": true`) chỉ để làm giao
 diện. Khi đang nạp dữ liệu giả, mọi trang hiện cảnh báo; không chụp màn hình hay lấy số từ đó
 cho báo cáo.
 
@@ -123,9 +145,10 @@ cho báo cáo.
 
 ## 8. Tiêu chí nghiệm thu ranh giới
 
-1. `scripts/check_artifacts.py` báo lỗi rõ khi thiếu file hoặc lệch phiên bản.
+1. `tools/check_artifacts.py` báo lỗi rõ khi thiếu file hoặc lệch phiên bản.
 2. Không file mã nào ghi vào `artifacts/`.
 3. Không con số thực nghiệm nào xuất hiện trong mã nguồn hay chuỗi i18n.
 4. Footer mọi trang có câu miễn trừ.
-5. Không endpoint nào nhận dữ liệu tin tức mới.
+5. Không endpoint nào nhận dữ liệu tin tức mới. `POST /api/sim/run` chỉ nhận kịch bản, số bot,
+   seed, tốc độ và mã chủ đề có sẵn.
 6. `tests/test_parity.py` xanh trên artifacts hiện hành.

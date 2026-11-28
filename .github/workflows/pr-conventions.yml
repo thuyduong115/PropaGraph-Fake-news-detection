@@ -20,7 +20,7 @@ jobs:
         env:
           BRANCH: ${{ github.head_ref }}
         run: |
-          re='^(feat|fix|docs|chore|exp|refactor|test|ci)/([PO][0-9]+-[0-9]+-)?[a-z0-9][a-z0-9-]*$'
+          re='^(feat|fix|docs|chore|exp|refactor|test|ci)/([POS][0-9]*-[0-9]+-)?[a-z0-9][a-z0-9-]*$'
           if [[ "$BRANCH" =~ ^dependabot/ ]] || [[ "$BRANCH" =~ $re ]]; then
             echo "OK: $BRANCH"
           else
