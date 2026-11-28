@@ -120,3 +120,16 @@ console. Response không có loại tài khoản (bot, báo…) và nhãn thật
 | POST | `/api/social/posts` | thành viên | `{text ≤ 280, lang}`: bài mới, `label = "unlabeled"` |
 | POST | `/api/social/posts/{id}/like`, `/repost` | thành viên | bật/tắt → `{on, count}`. Chia sẻ lại thêm một node vào cây (cha = người mình theo dõi đã chia sẻ sớm nhất, không có thì là người đăng); 409 khi chia sẻ bài của mình hoặc bỏ chia sẻ khi đã có người chia sẻ tiếp |
 | POST | `/api/social/users/{user_id}/follow` | thành viên | bật/tắt theo dõi → `{on, count}` |
+
+## Console quản trị (`/api/admin/*`, chỉ `admin`)
+
+| Method | Path | Mô tả |
+| --- | --- | --- |
+| GET | `/api/admin/moderation?status=&origin=&risk=&q=&sort=&limit=` | mọi bài trong mạng mô phỏng: tác giả (kèm loại, đã khoá chưa), nguồn (`member`/`bot`/`sim`), nhãn mô phỏng, số chia sẻ lại, `prob_fake` trên cây đã hiện, `status` (`unreviewed`/`approved`/`rejected`), ghi chú; `counts` theo trạng thái và số bài rủi ro cao |
+| POST | `/api/admin/moderation/{news_id}` | `{decision: approve\|reject\|reset, note?}`. `rejected`: bài bị ẩn khỏi `/api/social/*` (404 khi mở) |
+| GET | `/api/admin/users?kind=&banned=&q=&limit=` | mọi tài khoản: loại, tên đăng nhập (thành viên), người theo dõi, số bài, số chia sẻ lại, đã khoá chưa; `counts` theo loại |
+| POST | `/api/admin/users/{user_id}/ban` | `{banned}`. Tài khoản bị khoá: đăng nhập cổng trả 403, mọi thao tác thành viên 403, bài bị ẩn khỏi mạng xã hội |
+| GET | `/api/admin/sim-status` | database mô phỏng: kết nối, địa chỉ (không kèm mật khẩu), model chấm điểm, số dòng các bảng |
+
+Bài trên `/api/social/*` có thêm `flagged`: cảnh báo "lan truyền bất thường" khi cây đã hiện có ít
+nhất 5 node và điểm model trên 0,7 (`docs/open_questions.md` #15). Cổng chỉ nhận cờ, không nhận điểm.

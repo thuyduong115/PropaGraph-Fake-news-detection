@@ -64,9 +64,10 @@ apps/backend/app/
   services/sim_db.py      bảng Sandbox (users, follows, news, shares, sim_runs), seed CSV
   services/sim_engine.py  Independent Cascade có độ trễ, port từ tools/sim/
   services/sim.py         đồng hồ phát lại, dựng cây, ánh xạ phân vị, chấm điểm, tạo bot
-  services/social.py      thành viên (scrypt), bài, thích, chia sẻ lại, theo dõi
+  services/social.py      thành viên (scrypt), bài, thích, chia sẻ lại, theo dõi, cờ cảnh báo
+  services/console.py     kiểm duyệt, khoá tài khoản, trạng thái database mô phỏng
   api/                    health, auth, models, graphs (datasets, timeline), predict,
-                          results, admin, sim, social
+                          results, admin, console, sim, social
 apps/backend/tests/            41 test: API, auth, graphs, results, check_artifacts
 apps/frontend/src/
   api/                    client (cookie cùng origin), useApi (cache theo URL), types
@@ -78,7 +79,9 @@ apps/frontend/src/
   social/                 cổng mạng xã hội kiểu X: SocialLayout (3 cột, phiên thành viên),
                           pages (Home, PostPage, ProfilePage, AuthPage), components, social.css
   pages/sandbox/          Overview, CascadeView, Compare, Simulator (chỉ admin)
-  components/sim/         Avatar, SimBadge, KindLegend, SandboxNav
+  pages/admin/            Moderation, Users, Models (+ pages/Admin.tsx = Trạng thái hệ thống)
+  components/Layout.tsx   khung console: thanh bên chia nhóm (Nghiên cứu, Mô phỏng, Quản trị, Khác)
+  components/sim/         Avatar, SimBadge, KindLegend
   api/useSimTree.ts       cây + timeline của một tin Sandbox, gọi lại khi đang lan
   api/useLive.ts          gọi lại định kỳ khi tin đang lan (không cache)
   lib/                    tree (bố cục radial d3-hierarchy), timeScale, format, markdown

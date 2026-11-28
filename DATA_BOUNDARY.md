@@ -81,6 +81,7 @@ Mọi endpoint nằm dưới `/api`. Bảng đầy đủ ở docs/development.md
 | `POST /api/predict` trên `gid` có sẵn trong đồ thị demo | Endpoint huấn luyện, upload model hay upload đồ thị |
 | `/api/auth/*`: đăng nhập hai tài khoản cấu hình (docs/accounts.md) | Bảng người dùng, đăng ký tài khoản, lưu mật khẩu vào file |
 | `/api/admin/status`, `POST /api/admin/reload` (chỉ đọc lại artifacts) | Endpoint ghi vào `artifacts/` |
+| `/api/admin/moderation`, `/users`, `/sim-status`: kiểm duyệt và khoá tài khoản trong database mô phỏng | Xoá dữ liệu artifacts; coi quyết định kiểm duyệt là kết luận kiểm chứng |
 | `/api/sim/*`; `POST /api/sim/run`, `/reset`, `/bots/campaign` ghi vào database mô phỏng |
 | `/api/social/*`: thành viên đăng ký, đăng bài ngắn, thích, chia sẻ lại, theo dõi trong mạng mô phỏng | Đăng lên nền tảng thật; dùng bài thành viên làm số liệu | Endpoint nhận nội dung tin do người dùng gõ (tin mới lấy nội dung từ tin mẫu cùng chủ đề) |
 
@@ -99,7 +100,10 @@ feature, cutoff_h}`; `gid` ngoài tập demo trả `404`.
 | `/results` | Results | `/api/results/*` + diễn giải trong `content/results.md` |
 | `/data-reliability` | DataReliability | phát hiện ở notebook §1 qua `/api/results/*` |
 | `/about` | About | phương pháp, nhóm, miễn trừ (chuỗi i18n) |
-| `/admin` | Hệ thống (chỉ `admin`) | `/api/admin/status` |
+| `/admin/system` | Trạng thái hệ thống (chỉ `admin`): artifacts, nạp lại, database mô phỏng | `/api/admin/status`, `/reload`, `/sim-status` |
+| `/admin/models` | Model (chỉ `admin`): nguyên văn model card, tình trạng nạp | `/api/models`, `/api/health` |
+| `/admin/moderation` | Kiểm duyệt bài đăng (chỉ `admin`): điểm model, đồng ý / từ chối | `/api/admin/moderation` |
+| `/admin/users` | Người dùng (chỉ `admin`): mọi tài khoản mô phỏng, khoá / mở khoá | `/api/admin/users` |
 | `/social/login` | Cổng mạng xã hội: đăng nhập / đăng ký thành viên | `/api/social/login`, `/register` |
 | `/social` | Dòng thời gian kiểu X (Dành cho bạn / Đang theo dõi), soạn bài, thích, chia sẻ lại; không hiện nhãn | `/api/social/timeline`, `/sidebar` |
 | `/social/p/:id`, `/social/u/:handle` | Bài + người chia sẻ lại; trang hồ sơ | `/api/social/posts/{id}`, `/users/{handle}` |

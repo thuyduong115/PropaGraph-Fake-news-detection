@@ -29,6 +29,8 @@ export interface Post {
   running: boolean;
   correction_after_h: number | null;
   correction_by: Profile | null;
+  /** Model thấy cây lan truyền bất thường (điểm vượt ngưỡng); cổng không nhận con số điểm. */
+  flagged: boolean;
   simulated: boolean;
 }
 

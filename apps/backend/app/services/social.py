@@ -26,6 +26,18 @@ MEMBER_KIND = "member"
 UNLABELED = "unlabeled"
 MEMBER_SCENARIO = "member"
 MAX_POST = 280
+REJECTED = "rejected"
+RISK_FLAG = 0.7
+FLAG_MIN_NODES = 5
+"""Cảnh báo công khai trên cổng: chỉ khi cây đã lan (ít nhất FLAG_MIN_NODES node) và điểm model
+trên cây đã hiện trên RISK_FLAG. Ngưỡng hiển thị do nhóm chọn để giảm cảnh báo thừa (bài một node
+vẫn có thể bị chấm cao), khác ngưỡng phân lớp 0,5 của notebook; xem docs/open_questions.md #15.
+Cổng chỉ nhận cờ, không nhận con số điểm."""
+
+
+class Banned(PermissionError):
+    pass
+
 
 _SCRYPT = {"n": 2**14, "r": 8, "p": 1, "dklen": 32}
 
@@ -109,7 +121,11 @@ def login(sim: SimStore, username: str, password: str) -> str | None:
     if row is None:
         hash_password(password)  # tốn thời gian như khi có tài khoản
         return None
-    return row.user_id if check_password(password, row.password_hash) else None
+    if not check_password(password, row.password_hash):
+        return None
+    if sim.users.get(row.user_id, {}).get("banned"):
+        raise Banned(row.user_id)
+    return row.user_id
 
 
 # ------------------------------------------------------------------ đọc
@@ -159,6 +175,10 @@ def post_view(
     sharers = [n.user_id for n in vis[1:]]
     via = next((u for u in sharers if u in follows), None)
     fc = sim.correction_account()
+    flagged = False
+    if sim.can_score and sim.reg is not None:
+        ((prob, _),) = sim.scores(sim.reg, t, [None])
+        flagged = prob > RISK_FLAG and len(t.visible) >= FLAG_MIN_NODES
     return {
         "news_id": r["news_id"],
         "lang": r["lang"],
@@ -175,13 +195,20 @@ def post_view(
         "running": t.running,
         "correction_after_h": r["correction_after_h"] if t.correction_visible else None,
         "correction_by": fc["user_id"] if (fc and t.correction_visible) else None,
+        "flagged": flagged,
     }
+
+
+def visible_on_social(sim: SimStore, t: NewsTree) -> bool:
+    """Tin bị console từ chối, hoặc của tài khoản bị khoá, không hiện trên mạng xã hội."""
+    author = sim.users.get(t.row["source_account"], {})
+    return t.row.get("status") != REJECTED and not author.get("banned")
 
 
 def feed(
     sim: SimStore, me: str | None, tab: str, lang: str | None, author: str | None = None
 ) -> list[dict[str, Any]]:
-    trees = sim.list_news(lang=lang)
+    trees = [t for t in sim.list_news(lang=lang) if visible_on_social(sim, t)]
     follows = following(sim, me)
     if author:
         trees = [
@@ -203,6 +230,8 @@ def feed(
 
 def one(sim: SimStore, news_id: str, me: str | None) -> tuple[NewsTree, dict[str, Any]]:
     t = sim.get(news_id)
+    if not visible_on_social(sim, t):
+        raise NotFound(news_id)
     likes, liked = _likes(sim, [news_id], me)
     return t, post_view(sim, t, me, likes, liked, following(sim, me))
 
@@ -254,7 +283,7 @@ def create_post(sim: SimStore, me: str, text: str, lang: str) -> str:
 
 
 def toggle_like(sim: SimStore, me: str, news_id: str) -> bool:
-    sim.get(news_id)  # 404 nếu không có
+    one(sim, news_id, me)  # 404 nếu không có hoặc đã bị gỡ
     assert sim.engine is not None
     with sim.engine.begin() as c:
         gone = c.execute(
@@ -271,7 +300,7 @@ def toggle_like(sim: SimStore, me: str, news_id: str) -> bool:
 
 def toggle_repost(sim: SimStore, me: str, news_id: str) -> bool:
     """Chia sẻ lại: thêm node vào cây. Bỏ chia sẻ chỉ khi chưa ai chia sẻ tiếp từ mình."""
-    t = sim.get(news_id)
+    t, _ = one(sim, news_id, me)
     vis = t.visible
     if vis and vis[0].user_id == me:
         raise Conflict("own")

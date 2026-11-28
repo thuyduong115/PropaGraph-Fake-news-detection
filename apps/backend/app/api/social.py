@@ -32,6 +32,7 @@ from app.services.sim import NotFound, SimStore
 router = APIRouter(prefix="/social", tags=["social"])
 
 MEMBER_COOKIE = "propagraph_member"
+BANNED_MSG = "Tài khoản đã bị quản trị viên khoá"
 SimDep = Annotated[SimStore, Depends(get_sim)]
 AuthDep = Annotated[Authenticator, Depends(get_auth)]
 
@@ -47,9 +48,11 @@ def optional_member(request: Request, sim: SimDep, auth: AuthDep) -> str | None:
     return uid if uid in sim.users else None
 
 
-def require_member(me: Annotated[str | None, Depends(optional_member)]) -> str:
+def require_member(me: Annotated[str | None, Depends(optional_member)], sim: SimDep) -> str:
     if me is None:
         raise HTTPException(status_code=401, detail="Cần đăng nhập mạng xã hội")
+    if sim.users.get(me, {}).get("banned"):
+        raise HTTPException(status_code=403, detail=BANNED_MSG)
     return me
 
 
@@ -83,6 +86,7 @@ def _post(sim: SimStore, v: dict[str, Any], me: str | None) -> Post:
         reposted_by=_profile(sim, v["reposted_by"], me),
         correction_after_h=v["correction_after_h"],
         correction_by=_profile(sim, v["correction_by"], me),
+        flagged=v["flagged"],
     )
 
 
@@ -135,7 +139,10 @@ def register(
 def login(
     body: LoginRequest, request: Request, response: Response, sim: SimDep, auth: AuthDep
 ) -> Me:
-    uid = social.login(_ready(sim), body.username, body.password)
+    try:
+        uid = social.login(_ready(sim), body.username, body.password)
+    except social.Banned as exc:
+        raise HTTPException(status_code=403, detail=BANNED_MSG) from exc
     if uid is None:
         raise HTTPException(status_code=401, detail="Sai tên đăng nhập hoặc mật khẩu")
     _set_cookie(request, response, auth, uid)

@@ -60,6 +60,8 @@ users = Table(
     Column("lang", String(8)),
     *(Column(c, Integer, nullable=False) for c in PROFILE_COLS),
     Column("created_at", String(40)),
+    # Khoá bởi console (Quản lý người dùng): không đăng nhập cổng, bài bị ẩn khỏi mạng xã hội
+    Column("banned", Integer, nullable=False, default=0, server_default="0"),
 )
 
 follows = Table(
@@ -86,6 +88,10 @@ news = Table(
     Column("simulated", Integer, nullable=False, default=1),
     Column("correction_after_h", Float),
     Column("run_id", String(16)),
+    # Kiểm duyệt ở console: unreviewed | approved | rejected (rejected bị ẩn khỏi mạng xã hội)
+    Column("status", String(16), nullable=False, default="unreviewed", server_default="unreviewed"),
+    Column("moderation_note", Text),
+    Column("moderated_at", String(40)),
 )
 
 shares = Table(
@@ -145,7 +151,13 @@ def make_engine(url: str) -> Engine:
 
 # Thay đổi cột sau khi bảng đã có trên Postgres (create_all không sửa bảng cũ). Mỗi câu phải
 # chạy lại được nhiều lần.
-PG_MIGRATIONS = ("ALTER TABLE news ALTER COLUMN label TYPE VARCHAR(16)",)
+PG_MIGRATIONS = (
+    "ALTER TABLE news ALTER COLUMN label TYPE VARCHAR(16)",
+    "ALTER TABLE news ADD COLUMN IF NOT EXISTS status VARCHAR(16) NOT NULL DEFAULT 'unreviewed'",
+    "ALTER TABLE news ADD COLUMN IF NOT EXISTS moderation_note TEXT",
+    "ALTER TABLE news ADD COLUMN IF NOT EXISTS moderated_at VARCHAR(40)",
+    "ALTER TABLE users ADD COLUMN IF NOT EXISTS banned INTEGER NOT NULL DEFAULT 0",
+)
 
 
 def ensure_schema(engine: Engine) -> None:

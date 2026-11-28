@@ -5,14 +5,28 @@
   "nav": {
     "label": "Điều hướng chính",
     "skip": "Bỏ qua tới nội dung",
-    "explorer": "Đồ thị",
+    "explorer": "Cây lan truyền",
     "results": "Kết quả",
     "dataReliability": "Độ tin cậy dữ liệu",
     "about": "Giới thiệu",
     "admin": "Hệ thống",
-    "sandbox": "Sandbox",
-    "social": "Mạng xã hội ↗",
-    "botfarm": "Trại bot ↗"
+    "sandbox": "Theo dõi lan truyền",
+    "console": "Console quản trị",
+    "groupResearch": "Nghiên cứu (UPFD)",
+    "groupSandbox": "Mô phỏng",
+    "groupAdmin": "Quản trị",
+    "groupLinks": "Khác",
+    "simulator": "Simulator",
+    "moderation": "Kiểm duyệt bài đăng",
+    "users": "Người dùng",
+    "models": "Model",
+    "system": "Trạng thái hệ thống",
+    "socialLink": "Mạng xã hội",
+    "botfarmLink": "Trại bot",
+    "open": "Mở menu",
+    "close": "Đóng menu",
+    "healthOk": "Hệ thống bình thường",
+    "healthDegraded": "Hệ thống có lỗi"
   },
   "tools": {
     "language": "EN",
@@ -222,7 +236,8 @@
       "influencer": "Influencer",
       "ordinary": "Người thường",
       "factchecker": "Kiểm chứng viên",
-      "unknown": "Không rõ"
+      "unknown": "Không rõ",
+      "member": "Thành viên"
     },
     "scenarios": {
       "bot_burst": {
@@ -274,9 +289,6 @@
     "back": "Bảng tin"
   },
   "sandbox": {
-    "navLabel": "Khu Sandbox",
-    "navOverview": "Tổng quan",
-    "navSimulator": "Simulator",
     "title": "Sandbox: theo dõi lan truyền",
     "lead": "Tin trong mạng xã hội mô phỏng, xếp theo điểm rủi ro mà model tính trên phần cây đã hiện. Bấm vào tiêu đề để xem cây và kéo thanh thời gian.",
     "kpiNews": "Tin",
@@ -334,7 +346,7 @@
     "runFailed": "Không chạy được: {{message}}"
   },
   "social": {
-    "brand": "Hải Lam",
+    "brand": "MyCity",
     "home": "Trang chủ",
     "profile": "Hồ sơ",
     "language": "English",
@@ -352,9 +364,7 @@
     "verified": "Tài khoản đã xác minh",
     "repostedBy": "{{name}} đã chia sẻ lại",
     "spreading": "Đang lan",
-    "noteLabel": "Ghi chú kiểm chứng",
-    "noteTitle": "Người đọc bổ sung bối cảnh",
-    "noteBody": "{{who}} đã đính chính nội dung này sau {{after}}. Thông tin trong bài không đúng với nguồn chính thức.",
+    "noteBody": "{{who}} đã đính chính nội dung này sau {{after}}: thông tin trong bài không đúng với nguồn chính thức.",
     "factchecker": "Kiểm Chứng Hải Lam",
     "openPost": "Xem bài và người chia sẻ",
     "repost": "Chia sẻ lại",
@@ -389,7 +399,7 @@
     "noPostsTitle": "Chưa có bài",
     "noPostsBody": "Tài khoản này chưa đăng hay chia sẻ lại bài nào.",
     "auth": {
-      "headline": "Hải Lam đang bàn gì",
+      "headline": "Chuyện của Hải Lam, kể bởi người Hải Lam",
       "sub": "Tham gia ngay.",
       "login": "Đăng nhập",
       "register": "Tạo tài khoản",
@@ -407,7 +417,14 @@
       "toConsole": "Vào console quản trị PropaGraph"
     },
     "themeDark": "Giao diện tối",
-    "themeLight": "Giao diện sáng"
+    "themeLight": "Giao diện sáng",
+    "warnLabel": "Cảnh báo về bài đăng",
+    "warnTitle": "Cảnh báo: lan truyền bất thường",
+    "warnBody": "Bài đăng có dấu hiệu lan truyền bất thường, nội dung có nguy cơ không xác thực. Hãy kiểm tra nguồn chính thức trước khi chia sẻ.",
+    "correctedTitle": "Nội dung đã bị đính chính",
+    "prefs": "Tuỳ chọn hiển thị",
+    "light": "Sáng",
+    "dark": "Tối"
   },
   "bots": {
     "title": "Trại bot",
@@ -430,5 +447,100 @@
     "toConsole": "Console quản trị",
     "toSocial": "Mạng xã hội",
     "headline": "Chiến dịch spam bằng bot"
+  },
+  "moderation": {
+    "title": "Kiểm duyệt bài đăng",
+    "lead": "Mọi bài trong mạng xã hội mô phỏng, kèm điểm rủi ro của model trên phần cây đã lan. Đồng ý để giữ bài, từ chối để ẩn bài khỏi mạng xã hội.",
+    "status": {
+      "unreviewed": "Chưa duyệt",
+      "approved": "Đã đồng ý",
+      "rejected": "Đã từ chối"
+    },
+    "highRisk": "Rủi ro cao (trên {{threshold}})",
+    "modelNote": "Điểm do model {{model}} chấm trên cây đã hiện, sau khi ánh xạ phân vị hồ sơ. Chỉ để minh họa, không phải kết luận kiểm chứng.",
+    "filterStatus": "Trạng thái",
+    "all": "Tất cả",
+    "origin": "Nguồn bài",
+    "origins": {
+      "member": "Thành viên viết",
+      "bot": "Bot đăng",
+      "sim": "Tin mô phỏng"
+    },
+    "risk": "Điểm rủi ro",
+    "riskHigh": "Cao",
+    "riskLow": "Thấp",
+    "sort": "Sắp xếp",
+    "sorts": {
+      "risk": "Rủi ro cao trước",
+      "new": "Mới nhất trước",
+      "reposts": "Lan nhiều nhất trước"
+    },
+    "search": "Tìm",
+    "searchPlaceholder": "Tiêu đề hoặc @handle",
+    "empty": "Không có bài nào khớp bộ lọc.",
+    "count_one": "{{count}} bài",
+    "count_other": "{{count}} bài",
+    "score": "điểm",
+    "simLabel": "Nhãn mô phỏng",
+    "unlabeled": "Chưa gán",
+    "noteShown": "Ghi chú: {{note}}",
+    "noteLabel": "Ghi chú quyết định",
+    "notePlaceholder": "Ghi chú (không bắt buộc)",
+    "approve": "Đồng ý",
+    "reject": "Từ chối",
+    "reset": "Đưa về chưa duyệt",
+    "openTree": "Xem cây",
+    "openSocial": "Xem bài"
+  },
+  "users": {
+    "title": "Người dùng",
+    "lead": "Mọi tài khoản trong mạng mô phỏng: thành viên đăng ký ở cổng mạng xã hội, bot, báo, influencer, người thường. Khoá tài khoản thì không đăng nhập được và bài của tài khoản đó bị ẩn.",
+    "kind": "Loại",
+    "state": "Trạng thái",
+    "active": "Hoạt động",
+    "banned": "Đã khoá",
+    "bannedCount": "Đã khoá",
+    "allAccounts": "Tổng tài khoản",
+    "searchPlaceholder": "Tên hoặc @handle",
+    "empty": "Không có tài khoản nào khớp bộ lọc.",
+    "count_one": "{{count}} tài khoản",
+    "count_other": "{{count}} tài khoản",
+    "col": {
+      "account": "Tài khoản",
+      "followers": "Người theo dõi",
+      "posts": "Bài",
+      "reposts": "Chia sẻ lại",
+      "joined": "Tham gia",
+      "actions": "Thao tác"
+    },
+    "ban": "Khoá",
+    "unban": "Mở khoá",
+    "banConfirm": "Khoá {{name}}? Tài khoản sẽ không đăng nhập được và bài bị ẩn khỏi mạng xã hội."
+  },
+  "models": {
+    "title": "Model",
+    "lead": "Nguyên văn model_card.json do notebook xuất, kèm tình trạng nạp trong backend. Số liệu ở đây lấy từ artifacts, hệ thống không tự tính lại.",
+    "loaded": "Đã nạp",
+    "notLoaded": "Chưa nạp",
+    "sandboxModel": "Model này chấm điểm cho chế độ mô phỏng (SIM_MODEL).",
+    "note": "Đổi model thì huấn luyện lại trong notebook, xuất lại export/ rồi bấm Nạp lại ở trang Trạng thái hệ thống."
+  },
+  "system": {
+    "simTitle": "Database mô phỏng",
+    "simReady": "Kết nối",
+    "simDb": "Địa chỉ",
+    "simModel": "Model chấm điểm",
+    "counts": {
+      "users": "Tài khoản",
+      "accounts": "Thành viên đăng ký",
+      "bots": "Bot",
+      "banned": "Đã khoá",
+      "follows": "Quan hệ theo dõi",
+      "news": "Bài",
+      "rejected": "Bài bị từ chối",
+      "shares": "Lượt chia sẻ",
+      "likes": "Lượt thích",
+      "runs": "Lượt chạy simulator"
+    }
   }
 }

@@ -1,4 +1,4 @@
-import { BadgeCheck, Heart, Link2, MessageSquareText, Repeat2 } from "lucide-react";
+import { BadgeCheck, Heart, Link2, MessageSquareText, Repeat2, TriangleAlert } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
@@ -116,15 +116,23 @@ export function PostCard({ post, big = false }: { post: Post; big?: boolean }) {
               </>
             )}
           </div>
-          {post.correction_after_h !== null && (
-            <aside className="sx-note" aria-label={t("social.noteLabel")}>
-              <p className="sx-note-title">{t("social.noteTitle")}</p>
-              <p>
-                {t("social.noteBody", {
-                  who: post.correction_by?.display_name ?? t("social.factchecker"),
-                  after: formatHours(post.correction_after_h, t, i18n.language),
-                })}
-              </p>
+          {(post.flagged || post.correction_after_h !== null) && (
+            <aside className="sx-warn" role="note" aria-label={t("social.warnLabel")}>
+              <TriangleAlert size={18} aria-hidden="true" className="sx-warn-icon" />
+              <div>
+                <p className="sx-warn-title">
+                  {post.flagged ? t("social.warnTitle") : t("social.correctedTitle")}
+                </p>
+                {post.flagged && <p>{t("social.warnBody")}</p>}
+                {post.correction_after_h !== null && (
+                  <p>
+                    {t("social.noteBody", {
+                      who: post.correction_by?.display_name ?? t("social.factchecker"),
+                      after: formatHours(post.correction_after_h, t, i18n.language),
+                    })}
+                  </p>
+                )}
+              </div>
             </aside>
           )}
           <footer className="sx-actions">

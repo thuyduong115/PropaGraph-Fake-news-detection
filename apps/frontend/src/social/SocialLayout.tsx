@@ -25,14 +25,15 @@ function useTheme(): [Theme, () => void] {
   return [theme, () => setTheme((t) => (t === "dark" ? "light" : "dark"))];
 }
 
-export function Brand() {
+/** Logo MyCity: ô vuông bo góc, đường chân trời ba khối nhà và một chấm thông báo. */
+export function Brand({ size = 32 }: { size?: number }) {
   return (
-    <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" className="sx-brand">
-      <circle cx="12" cy="12" r="4.2" />
-      <circle cx="4" cy="5" r="2.2" />
-      <circle cx="20" cy="6" r="2.2" />
-      <circle cx="6" cy="20" r="2.2" />
-      <path d="M12 12 4 5M12 12l8-6M12 12l-6 8" />
+    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" className="sx-brand">
+      <rect width="32" height="32" rx="9" className="sx-brand-tile" />
+      <rect x="6.5" y="15" width="5" height="11" rx="1.6" className="sx-brand-city" />
+      <rect x="13.5" y="9" width="5" height="17" rx="1.6" className="sx-brand-city" />
+      <rect x="20.5" y="17.5" width="5" height="8.5" rx="1.6" className="sx-brand-city" />
+      <circle cx="24.5" cy="9" r="2.6" className="sx-brand-dot" />
     </svg>
   );
 }
@@ -125,34 +126,20 @@ export function Shell() {
       </a>
       <header className="sx-left">
         <div className="sx-left-inner">
-          <Link to="/social" className="sx-logo" aria-label={t("social.brand")}>
-            <Brand />
-            <span className="sx-logo-text">{t("social.brand")}</span>
-          </Link>
+          <div className="sx-logo-row">
+            <Link to="/social" className="sx-logo" aria-label={t("social.brand")}>
+              <Brand />
+              <span className="sx-logo-text">{t("social.brand")}</span>
+            </Link>
+            <span className="sx-sim sx-sim-rail">{t("sim.badge")}</span>
+          </div>
           <nav aria-label={t("nav.label")} className="sx-nav">
             {nav.map((n) => (
               <NavLink key={n.to} to={n.to} end={n.end} className="sx-nav-item">
-                <n.icon size={26} aria-hidden="true" />
+                <n.icon size={24} aria-hidden="true" />
                 <span>{n.label}</span>
               </NavLink>
             ))}
-            <button
-              type="button"
-              className="sx-nav-item"
-              onClick={() => i18n.changeLanguage(i18n.language === "vi" ? "en" : "vi")}
-              aria-label={t("tools.languageAria")}
-            >
-              <Languages size={26} aria-hidden="true" />
-              <span>{t("social.language")}</span>
-            </button>
-            <button type="button" className="sx-nav-item" onClick={toggleTheme}>
-              {theme === "dark" ? (
-                <Sun size={26} aria-hidden="true" />
-              ) : (
-                <Moon size={26} aria-hidden="true" />
-              )}
-              <span>{theme === "dark" ? t("social.themeLight") : t("social.themeDark")}</span>
-            </button>
           </nav>
           <button
             type="button"
@@ -162,29 +149,56 @@ export function Shell() {
               window.setTimeout(() => document.getElementById("sx-compose")?.focus(), 50);
             }}
           >
-            <Feather size={22} aria-hidden="true" className="sx-cta-icon" />
+            <Feather size={20} aria-hidden="true" className="sx-cta-icon" />
             <span>{t("social.post")}</span>
           </button>
-          <div className="sx-me">
-            <Avatar p={me} />
-            <span className="sx-me-text">
-              <strong>{me.display_name}</strong>
-              <span className="sx-handle">@{me.handle}</span>
-            </span>
-            <button
-              type="button"
-              className="sx-icon-btn"
-              onClick={async () => {
-                await logout();
-                navigate("/social/login");
-              }}
-              aria-label={t("social.logout")}
-              title={t("social.logout")}
-            >
-              <LogOut size={18} aria-hidden="true" />
-            </button>
+          <div className="sx-rail-bottom">
+            <div className="sx-prefs" role="group" aria-label={t("social.prefs")}>
+              <button
+                type="button"
+                className="sx-pref"
+                onClick={() => i18n.changeLanguage(i18n.language === "vi" ? "en" : "vi")}
+                aria-label={t("tools.languageAria")}
+                title={t("tools.languageAria")}
+              >
+                <Languages size={17} aria-hidden="true" />
+                <span>{i18n.language === "vi" ? "EN" : "VI"}</span>
+              </button>
+              <button
+                type="button"
+                className="sx-pref"
+                onClick={toggleTheme}
+                aria-label={theme === "dark" ? t("social.themeLight") : t("social.themeDark")}
+                title={theme === "dark" ? t("social.themeLight") : t("social.themeDark")}
+              >
+                {theme === "dark" ? (
+                  <Sun size={17} aria-hidden="true" />
+                ) : (
+                  <Moon size={17} aria-hidden="true" />
+                )}
+                <span>{theme === "dark" ? t("social.light") : t("social.dark")}</span>
+              </button>
+            </div>
+            <div className="sx-me">
+              <Avatar p={me} />
+              <span className="sx-me-text">
+                <strong>{me.display_name}</strong>
+                <span className="sx-handle">@{me.handle}</span>
+              </span>
+              <button
+                type="button"
+                className="sx-icon-btn"
+                onClick={async () => {
+                  await logout();
+                  navigate("/social/login");
+                }}
+                aria-label={t("social.logout")}
+                title={t("social.logout")}
+              >
+                <LogOut size={18} aria-hidden="true" />
+              </button>
+            </div>
           </div>
-          <span className="sx-sim sx-sim-rail">{t("sim.badge")}</span>
         </div>
       </header>
       <main id="sx-main" className="sx-center">

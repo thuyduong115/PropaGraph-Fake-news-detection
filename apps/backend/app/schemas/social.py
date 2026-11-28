@@ -38,6 +38,9 @@ class Post(BaseModel):
     running: bool
     correction_after_h: float | None
     correction_by: Profile | None
+    flagged: bool = Field(
+        default=False, description="Model thấy cây lan truyền bất thường (điểm vượt ngưỡng)"
+    )
     simulated: bool = True
 
 

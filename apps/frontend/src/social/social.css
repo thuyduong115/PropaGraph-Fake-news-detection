@@ -16,6 +16,9 @@
   --sx-dark-btn-ink: #ffffff;
   --sx-note-bg: #f7f9f9;
   --sx-note-line: #cfd9de;
+  --sx-warn-bg: #fff6d9;
+  --sx-warn-line: #f2d27a;
+  --sx-warn-ink: #5c4300;
   --sx-sim-bg: #fff4d6;
   --sx-sim-ink: #6b4a00;
   --sx-glass: rgb(255 255 255 / 0.86);
@@ -37,6 +40,9 @@
   --sx-dark-btn-ink: #0f1419;
   --sx-note-bg: #16181c;
   --sx-note-line: #3e4144;
+  --sx-warn-bg: #2b2208;
+  --sx-warn-line: #6b5414;
+  --sx-warn-ink: #f6d68a;
   --sx-sim-bg: #352a0c;
   --sx-sim-ink: #f6d68a;
   --sx-glass: rgb(0 0 0 / 0.72);
@@ -96,34 +102,41 @@ body:has(.sx) {
   padding: 4px 12px 12px;
 }
 
+.sx-logo-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 8px 14px;
+}
+
 .sx-logo {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   width: fit-content;
-  padding: 10px 12px;
-  border-radius: 999px;
-  font-weight: 700;
-  font-size: 1.15rem;
-  letter-spacing: -0.01em;
+  padding: 4px 8px 4px 4px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 1.3rem;
+  letter-spacing: -0.03em;
 }
 
 .sx-logo:hover {
   background: var(--sx-hover);
 }
 
-.sx-brand circle {
-  fill: var(--sx-fg);
-}
-
-.sx-brand circle:first-child {
+.sx-brand-tile {
   fill: var(--sx-accent);
 }
 
-.sx-brand path {
-  stroke: var(--sx-fg);
-  stroke-width: 1.6;
-  fill: none;
+.sx-brand-city {
+  fill: #ffffff;
+}
+
+.sx-brand-dot {
+  fill: #ffd166;
+  stroke: var(--sx-accent);
+  stroke-width: 1.4;
 }
 
 .sx-nav {
@@ -135,16 +148,17 @@ body:has(.sx) {
 .sx-nav-item {
   display: inline-flex;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
   width: fit-content;
-  min-height: 52px;
-  padding: 0 18px 0 12px;
+  min-height: 50px;
+  padding: 0 20px 0 12px;
   border: 0;
   border-radius: 999px;
   background: none;
   color: var(--sx-fg);
   font: inherit;
-  font-size: 1.2rem;
+  font-size: 1.12rem;
+  font-weight: 500;
   cursor: pointer;
   transition: background-color 160ms ease-out;
 }
@@ -158,27 +172,74 @@ body:has(.sx) {
 }
 
 .sx-nav-item.active svg {
+  color: var(--sx-link);
+}
+
+.sx-nav-item.active svg {
   stroke-width: 2.6;
 }
 
 .sx-post-cta {
-  width: 90%;
-  min-height: 52px;
-  margin: 12px 0;
-  font-size: 1.05rem;
+  width: 100%;
+  min-height: 50px;
+  margin: 16px 0;
+  font-size: 1.02rem;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--sx-accent) 30%, transparent);
 }
 
 .sx-cta-icon {
   display: none;
 }
 
+.sx-rail-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.sx-prefs {
+  display: flex;
+  gap: 6px;
+}
+
+.sx-pref {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1;
+  min-height: 40px;
+  border: 1px solid var(--sx-line);
+  border-radius: 999px;
+  background: none;
+  color: var(--sx-muted);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease-out,
+    color 160ms ease-out;
+}
+
+.sx-pref:hover {
+  background: var(--sx-hover);
+  color: var(--sx-fg);
+}
+
 .sx-me {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-top: auto;
-  padding: 10px;
-  border-radius: 999px;
+  padding: 8px 8px 8px 10px;
+  border: 1px solid var(--sx-line);
+  border-radius: 16px;
+  transition: background-color 160ms ease-out;
+}
+
+.sx-me:hover {
+  background: var(--sx-hover);
 }
 
 .sx-me-text {
@@ -209,8 +270,7 @@ body:has(.sx) {
 }
 
 .sx-sim-rail {
-  align-self: flex-start;
-  margin: 0 12px;
+  font-size: 0.62rem;
 }
 
 /* ---------- cột giữa ---------- */
@@ -576,6 +636,30 @@ body:has(.sx) {
 
 .sx-headline {
   font-weight: 600;
+}
+
+.sx-warn {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--sx-warn-line);
+  border-radius: 16px;
+  background: var(--sx-warn-bg);
+  color: var(--sx-warn-ink);
+}
+
+.sx-warn-icon {
+  flex: none;
+  margin-top: 1px;
+}
+
+.sx-warn p {
+  margin: 0 0 2px;
+}
+
+.sx-warn-title {
+  font-weight: 700;
 }
 
 .sx-note {
@@ -949,8 +1033,19 @@ body:has(.sx) {
   .sx-post-cta span,
   .sx-me-text,
   .sx-me .sx-icon-btn,
-  .sx-sim-rail {
+  .sx-sim-rail,
+  .sx-pref span {
     display: none;
+  }
+  .sx-prefs {
+    flex-direction: column;
+  }
+  .sx-pref {
+    width: 44px;
+    flex: none;
+  }
+  .sx-me {
+    border: 0;
   }
   .sx-left-inner {
     align-items: center;
@@ -1002,8 +1097,8 @@ body:has(.sx) {
     height: auto;
     padding: 4px 8px;
   }
-  .sx-logo,
-  .sx-me {
+  .sx-logo-row,
+  .sx-rail-bottom {
     display: none;
   }
   .sx-nav {
@@ -1019,6 +1114,7 @@ body:has(.sx) {
   }
   .sx-auth-art .sx-brand {
     width: 56px;
+    height: 56px;
   }
   .sx-auth-art {
     justify-items: start;

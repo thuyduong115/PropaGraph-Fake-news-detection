@@ -7,7 +7,6 @@ import type { Overview as OverviewData, SimLang } from "../../api/types";
 import { useLive } from "../../api/useLive";
 import Segmented from "../../components/Segmented";
 import { StateView } from "../../components/StateView";
-import SandboxNav from "../../components/sim/SandboxNav";
 import { formatInt, formatPercent, labelText } from "../../lib/format";
 import { LIVE_MS, scenarioText } from "../../lib/sim";
 
@@ -29,7 +28,6 @@ export default function Overview() {
         <h1>{t("sandbox.title")}</h1>
         <p className="muted lead">{t("sandbox.lead")}</p>
       </header>
-      <SandboxNav />
       <StateView loading={first.loading} error={first.error} onRetry={first.reload}>
         {data && (
           <>

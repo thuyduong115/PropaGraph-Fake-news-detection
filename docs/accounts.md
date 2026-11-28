@@ -35,7 +35,7 @@ và `AUTH_SECRET` để dạng `<...>`, sao chép thành `.env` rồi điền.
 | `/api/datasets*`, `/api/predict`, `/api/results*`, `/api/models`, `/api/auth/me` | 401 | có | có |
 | `GET /api/sim/news`, `GET /api/sim/news/{id}` (blog Sandbox) | 401 | có | có |
 | `/api/sim/overview`, `/api/sim/topics`, `/api/sim/news/{id}/{story,cascade,timeline,score}`, `POST /api/sim/run`, `POST /api/sim/reset` | 401 | 403 | có |
-| `/api/admin/*` | 401 | 403 | có |
+| `/api/admin/*` (trạng thái, nạp lại, kiểm duyệt, người dùng, database mô phỏng) | 401 | 403 | có |
 
 Quyền kiểm tra ở backend (`api/deps.py`). Frontend chỉ ẩn menu và trang.
 

@@ -7,7 +7,6 @@ import { apiPost } from "../../api/client";
 import type { RunRequest, RunResponse, Scenario, Topic } from "../../api/types";
 import { useLive } from "../../api/useLive";
 import { StateView } from "../../components/StateView";
-import SandboxNav from "../../components/sim/SandboxNav";
 import { labelText } from "../../lib/format";
 
 const SCENARIOS: { id: Scenario; label: "fake" | "real"; hard: boolean }[] = [
@@ -77,7 +76,6 @@ export default function Simulator() {
         <h1>{t("sandbox.simTitle")}</h1>
         <p className="muted lead">{t("sandbox.simLead")}</p>
       </header>
-      <SandboxNav />
       <form className="sim-form" onSubmit={run}>
         <fieldset className="scenarios">
           <legend>{t("sandbox.scenario")}</legend>

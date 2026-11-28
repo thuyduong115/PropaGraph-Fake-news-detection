@@ -4,6 +4,9 @@ import { RequireAdmin, RequireAuth } from "./auth/guards";
 import Layout from "./components/Layout";
 import About from "./pages/About";
 import Admin from "./pages/Admin";
+import Models from "./pages/admin/Models";
+import Moderation from "./pages/admin/Moderation";
+import Users from "./pages/admin/Users";
 import BotFarm from "./pages/sandbox/BotFarm";
 import CascadeView from "./pages/sandbox/CascadeView";
 import Compare from "./pages/sandbox/Compare";
@@ -47,14 +50,11 @@ export default function App() {
         <Route path="results" element={guard(<Results />)} />
         <Route path="data-reliability" element={guard(<DataReliability />)} />
         <Route path="about" element={guard(<About />)} />
-        <Route
-          path="admin"
-          element={guard(
-            <RequireAdmin>
-              <Admin />
-            </RequireAdmin>,
-          )}
-        />
+        <Route path="admin" element={<Navigate to="/admin/system" replace />} />
+        <Route path="admin/system" element={admin(<Admin />)} />
+        <Route path="admin/models" element={admin(<Models />)} />
+        <Route path="admin/moderation" element={admin(<Moderation />)} />
+        <Route path="admin/users" element={admin(<Users />)} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

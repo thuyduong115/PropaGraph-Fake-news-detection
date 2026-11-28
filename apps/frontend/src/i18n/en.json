@@ -5,14 +5,28 @@
   "nav": {
     "label": "Main navigation",
     "skip": "Skip to content",
-    "explorer": "Graphs",
+    "explorer": "Propagation trees",
     "results": "Results",
     "dataReliability": "Data reliability",
     "about": "About",
     "admin": "System",
-    "sandbox": "Sandbox",
-    "social": "Social network ↗",
-    "botfarm": "Bot farm ↗"
+    "sandbox": "Spread monitor",
+    "console": "Admin console",
+    "groupResearch": "Research (UPFD)",
+    "groupSandbox": "Simulation",
+    "groupAdmin": "Administration",
+    "groupLinks": "More",
+    "simulator": "Simulator",
+    "moderation": "Post moderation",
+    "users": "Users",
+    "models": "Models",
+    "system": "System status",
+    "socialLink": "Social network",
+    "botfarmLink": "Bot farm",
+    "open": "Open menu",
+    "close": "Close menu",
+    "healthOk": "All systems normal",
+    "healthDegraded": "System has problems"
   },
   "tools": {
     "language": "VI",
@@ -223,7 +237,8 @@
       "influencer": "Influencer",
       "ordinary": "Ordinary user",
       "factchecker": "Fact-checker",
-      "unknown": "Unknown"
+      "unknown": "Unknown",
+      "member": "Member"
     },
     "scenarios": {
       "bot_burst": {
@@ -275,9 +290,6 @@
     "back": "Feed"
   },
   "sandbox": {
-    "navLabel": "Sandbox section",
-    "navOverview": "Overview",
-    "navSimulator": "Simulator",
     "title": "Sandbox: spread monitor",
     "lead": "Posts in the simulated network, ranked by the risk score the model gives the part of the tree shown so far. Open a title to see its tree and drag the time slider.",
     "kpiNews": "Posts",
@@ -335,7 +347,7 @@
     "runFailed": "Could not run: {{message}}"
   },
   "social": {
-    "brand": "Hai Lam",
+    "brand": "MyCity",
     "home": "Home",
     "profile": "Profile",
     "language": "Tiếng Việt",
@@ -353,9 +365,7 @@
     "verified": "Verified account",
     "repostedBy": "{{name}} reposted",
     "spreading": "Spreading",
-    "noteLabel": "Fact-check note",
-    "noteTitle": "Readers added context",
-    "noteBody": "{{who}} corrected this post {{after}} after it went up. Its claim does not match official sources.",
+    "noteBody": "{{who}} corrected this post {{after}} after it went up: its claim does not match official sources.",
     "factchecker": "Hai Lam Fact Check",
     "openPost": "Open post and reposts",
     "repost": "Repost",
@@ -390,7 +400,7 @@
     "noPostsTitle": "No posts yet",
     "noPostsBody": "This account hasn't posted or reposted anything.",
     "auth": {
-      "headline": "What Hai Lam is talking about",
+      "headline": "Hai Lam's stories, told by its people",
       "sub": "Join today.",
       "login": "Log in",
       "register": "Create account",
@@ -408,7 +418,14 @@
       "toConsole": "Go to the PropaGraph admin console"
     },
     "themeDark": "Dark mode",
-    "themeLight": "Light mode"
+    "themeLight": "Light mode",
+    "warnLabel": "Warning about this post",
+    "warnTitle": "Warning: unusual spread",
+    "warnBody": "This post is spreading in an unusual way and its content may not be accurate. Check an official source before you share it.",
+    "correctedTitle": "This post has been corrected",
+    "prefs": "Display options",
+    "light": "Light",
+    "dark": "Dark"
   },
   "bots": {
     "title": "Bot farm",
@@ -431,5 +448,100 @@
     "toConsole": "Admin console",
     "toSocial": "Social network",
     "headline": "Bot spam campaign"
+  },
+  "moderation": {
+    "title": "Post moderation",
+    "lead": "Every post in the simulated social network, with the model's risk score on the part of the tree that has spread. Approve to keep a post, reject to hide it from the social network.",
+    "status": {
+      "unreviewed": "Unreviewed",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "highRisk": "High risk (above {{threshold}})",
+    "modelNote": "Scores come from model {{model}} on the tree shown so far, after quantile-mapping the profiles. For illustration only, not a fact-check verdict.",
+    "filterStatus": "Status",
+    "all": "All",
+    "origin": "Source",
+    "origins": {
+      "member": "Member post",
+      "bot": "Bot post",
+      "sim": "Simulated story"
+    },
+    "risk": "Risk score",
+    "riskHigh": "High",
+    "riskLow": "Low",
+    "sort": "Sort",
+    "sorts": {
+      "risk": "Highest risk first",
+      "new": "Newest first",
+      "reposts": "Most spread first"
+    },
+    "search": "Search",
+    "searchPlaceholder": "Title or @handle",
+    "empty": "No posts match these filters.",
+    "count_one": "{{count}} post",
+    "count_other": "{{count}} posts",
+    "score": "score",
+    "simLabel": "Simulated label",
+    "unlabeled": "None",
+    "noteShown": "Note: {{note}}",
+    "noteLabel": "Decision note",
+    "notePlaceholder": "Note (optional)",
+    "approve": "Approve",
+    "reject": "Reject",
+    "reset": "Back to unreviewed",
+    "openTree": "Open tree",
+    "openSocial": "Open post"
+  },
+  "users": {
+    "title": "Users",
+    "lead": "Every account in the simulated network: members who signed up on the social portal, bots, outlets, influencers, ordinary users. A banned account can't log in and its posts are hidden.",
+    "kind": "Type",
+    "state": "Status",
+    "active": "Active",
+    "banned": "Banned",
+    "bannedCount": "Banned",
+    "allAccounts": "All accounts",
+    "searchPlaceholder": "Name or @handle",
+    "empty": "No accounts match these filters.",
+    "count_one": "{{count}} account",
+    "count_other": "{{count}} accounts",
+    "col": {
+      "account": "Account",
+      "followers": "Followers",
+      "posts": "Posts",
+      "reposts": "Reposts",
+      "joined": "Joined",
+      "actions": "Actions"
+    },
+    "ban": "Ban",
+    "unban": "Unban",
+    "banConfirm": "Ban {{name}}? The account won't be able to log in and its posts will be hidden from the social network."
+  },
+  "models": {
+    "title": "Models",
+    "lead": "model_card.json exactly as the notebook exported it, with each model's load status in the backend. Figures here come from the artifacts; the system does not recompute them.",
+    "loaded": "Loaded",
+    "notLoaded": "Not loaded",
+    "sandboxModel": "This model scores the simulation (SIM_MODEL).",
+    "note": "To change a model, retrain it in the notebook, export export/ again, then press Reload on the System status page."
+  },
+  "system": {
+    "simTitle": "Simulation database",
+    "simReady": "Connection",
+    "simDb": "Address",
+    "simModel": "Scoring model",
+    "counts": {
+      "users": "Accounts",
+      "accounts": "Registered members",
+      "bots": "Bots",
+      "banned": "Banned",
+      "follows": "Follow links",
+      "news": "Posts",
+      "rejected": "Rejected posts",
+      "shares": "Shares",
+      "likes": "Likes",
+      "runs": "Simulator runs"
+    }
   }
 }
