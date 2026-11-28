@@ -214,8 +214,8 @@ Song song (nhóm làm, không giao cho agent): chạy notebook trên Colab, vi�
 | P1 Backend suy luận + parity test | ✅ nạp 4 model theo model card, `graph_ops` port 1:1, `predict` + xác suất trong `timeline`, parity test xanh |
 | P2 API kết quả | ✅ |
 | P3 Trực quan hóa cây + phát hiện sớm | ⏳ đã chạy với dữ liệu thật (cây, thanh thời gian, gauge, đường xác suất); còn đo thời gian vẽ trong trình duyệt |
-| P4 Các trang còn lại + Docker | ⏳ Explorer, Results, DataReliability, About, Hệ thống, đăng nhập xong; Docker chưa chạy thử với torch |
-| P5 Nghiệm thu, video, v1.0.0 | ⬜ |
+| P4 Các trang còn lại + Docker | ✅ các trang xong; `docker compose --env-file .env -f infra/docker-compose.yml up --build` chạy đủ 3 service (db, backend torch CPU + 4 model, frontend :8080), đã chạy e2e qua :8080 ngày 28/11 |
+| P5 Nghiệm thu, video, v1.0.0 | ⏳ kịch bản bảo vệ ở `docs/report/kich-ban-bao-ve.md`; còn: nhóm viết diễn giải `results.md`, quay video, tag `v1.0.0` |
 | Sandbox (plan.md) | ⏳ S-1 backend + Postgres, S-2 thư mục, S-3 Blog, S-4 Admin Sandbox xong (đã chạy thử trọn luồng simulator trên Edge); S-6 cổng mạng xã hội `/social` (đăng ký, đăng bài, thích, chia sẻ lại, theo dõi) và Trại bot `/botfarm` xong; S-7 console dạng thanh bên (Kiểm duyệt, Người dùng, Model, Trạng thái hệ thống) xong; S-5 (E9) sau 30/11 |
 
 Cập nhật 28/11/2026. Chi tiết từng task: [`BACKLOG.md`](../BACKLOG.md).

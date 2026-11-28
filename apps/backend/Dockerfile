@@ -11,7 +11,7 @@ ARG TORCH_VERSION=
 ARG PYG_VERSION=
 RUN if [ -n "$TORCH_VERSION" ]; then \
       pip install "torch==${TORCH_VERSION}" --index-url https://download.pytorch.org/whl/cpu && \
-      pip install "torch_geometric==${PYG_VERSION}" ; fi
+      pip install "torch_geometric==${PYG_VERSION}" "numpy>=1.26" ; fi
 
 COPY pyproject.toml ./
 COPY app ./app
